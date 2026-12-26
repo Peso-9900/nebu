@@ -28,7 +28,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-l
 .site-head{
   position:relative;
   height:96px;
-  background:#070403 url(img/topbar.jpg) center/100% 100% no-repeat;
+  background:#070403 url(topbar.jpg) center/100% 100% no-repeat;
 }
 .head-inner{
   position:relative;
@@ -84,7 +84,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-l
 .hero{
   position:relative;
   aspect-ratio:1600/404;
-  background:#0a0603 url(img/hero.jpg) center/100% 100% no-repeat;
+  background:#0a0603 url(hero.jpg) center/100% 100% no-repeat;
   max-width:1600px;margin:0 auto;
 }
 .hero-wm{
@@ -132,7 +132,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-l
 .collections{
   position:relative;
   aspect-ratio:1600/345;
-  background:#0b0603 url(img/band.jpg) center/100% 100% no-repeat;
+  background:#0b0603 url(band.jpg) center/100% 100% no-repeat;
   max-width:1600px;margin:0 auto;
 }
 .coll-title{
@@ -227,7 +227,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-l
 .trustbar{
   max-width:1600px;margin:0 auto;height:clamp(38px,3.45vw,55px);
   display:flex;align-items:center;justify-content:center;gap:2.35vw;
-  background:#0a0503 url(img/trust.jpg) center/100% 100% no-repeat;
+  background:#0a0503 url(trust.jpg) center/100% 100% no-repeat;
   padding:0 3vw;
 }
 .trust-item{display:flex;align-items:center;gap:.7vw;color:#d0a86b}
@@ -372,7 +372,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-l
 @media (max-width:1100px){
   .hero{padding:28px 20px 0;background:#0a0603}
   .hero:before{content:none}
-  .hero:after{content:"";display:block;margin:26px -20px 0;height:46vw;min-height:210px;max-height:300px;background:url(img/hero.jpg) center/cover no-repeat}
+  .hero:after{content:"";display:block;margin:26px -20px 0;height:46vw;min-height:210px;max-height:300px;background:url(hero.jpg) center/cover no-repeat}
   .hero-wm{width:56%;max-width:240px;margin:0 0 14px;filter:drop-shadow(0 3px 10px rgba(0,0,0,.85))}
   .hero-tag{font-size:22px;line-height:1.2;margin:0 0 12px;color:#f0c076;text-shadow:0 2px 12px rgba(0,0,0,.95)}
   .hero-sub{font-size:11px;letter-spacing:.18em;line-height:1.7;margin:0 0 22px;color:#f2e3c8;text-shadow:0 2px 10px rgba(0,0,0,.95)}
