@@ -1,73 +1,119 @@
-// ---------- cart ----------
-const cart = [];
-const drawer = document.getElementById('cartDrawer');
-const overlay = document.getElementById('overlay');
-const cartBody = document.getElementById('cartBody');
-const cartCount = document.getElementById('cartCount');
-const cartTotal = document.getElementById('cartTotal');
-const toastEl = document.getElementById('toast');
-let toastTimer;
+/* NEBU — interactions: menu, search, cart, subscribe */
+(function () {
+  'use strict';
 
-const money = n => 'EGP ' + n.toLocaleString('en-US');
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-function openCart(){ drawer.classList.add('open'); overlay.classList.add('on'); drawer.setAttribute('aria-hidden','false'); }
-function closeCart(){ drawer.classList.remove('open'); overlay.classList.remove('on'); drawer.setAttribute('aria-hidden','true'); }
-function toast(msg){
-  toastEl.textContent = msg; toastEl.classList.add('on');
-  clearTimeout(toastTimer); toastTimer = setTimeout(()=>toastEl.classList.remove('on'), 2200);
-}
-function renderCart(){
-  const total = cart.reduce((s,i)=>s+i.price,0);
-  cartCount.textContent = cart.length;
-  cartTotal.textContent = money(total);
-  if(!cart.length){ cartBody.innerHTML = '<p class="cart-empty">Your cart is empty.</p>'; return; }
-  cartBody.innerHTML = cart.map(i=>`
-    <div class="cart-row">
-      <img src="${i.img}" alt="">
-      <span class="n">${i.name}</span>
-      <span class="p">${money(i.price)}</span>
-    </div>`).join('');
-}
-document.querySelectorAll('[data-add]').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    const card = btn.closest('.card');
-    cart.push({name:btn.dataset.add, price:+btn.dataset.price, img:card.querySelector('img').getAttribute('src')});
-    renderCart(); toast(btn.dataset.add.toUpperCase() + ' ADDED TO CART');
+  /* ---------- mobile menu ---------- */
+  var menuPanel = $('[data-menu-panel]');
+  var searchPanel = $('[data-search-panel]');
+
+  $('[data-menu-open]').addEventListener('click', function () {
+    menuPanel.hidden = !menuPanel.hidden;
+    if (!menuPanel.hidden) searchPanel.hidden = true;
   });
-});
-document.getElementById('cartBtn').addEventListener('click', openCart);
-document.getElementById('cartClose').addEventListener('click', closeCart);
-overlay.addEventListener('click', closeCart);
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeCart(); });
-document.getElementById('checkoutBtn').addEventListener('click', ()=>{
-  toast(cart.length ? 'CHECKOUT OPENS SOON — WE WILL CONTACT YOU' : 'YOUR CART IS EMPTY');
-});
-
-// ---------- newsletter ----------
-const subForm = document.getElementById('subForm');
-subForm.addEventListener('submit', e=>{
-  e.preventDefault();
-  const input = subForm.querySelector('input');
-  if(!input.value || !input.checkValidity()){ input.focus(); return; }
-  toast('WELCOME TO THE ROYAL COMMUNITY — YOUR 10% CODE IS ON ITS WAY');
-  input.value = '';
-});
-
-// ---------- search ----------
-const searchInput = document.getElementById('searchInput');
-searchInput.addEventListener('input', ()=>{
-  const q = searchInput.value.trim().toLowerCase();
-  document.querySelectorAll('.card').forEach(card=>{
-    const name = card.dataset.name || '';
-    card.style.display = (!q || name.includes(q)) ? '' : 'none';
+  $$('[data-menu-close]').forEach(function (a) {
+    a.addEventListener('click', function () { menuPanel.hidden = true; });
   });
-});
 
-// ---------- smooth anchors ----------
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click', e=>{
-    const el = document.querySelector(a.getAttribute('href'));
-    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  /* ---------- search ---------- */
+  var searchToggle = $('[data-search-open]');
+  searchToggle.addEventListener('click', function () {
+    searchPanel.hidden = !searchPanel.hidden;
+    if (!searchPanel.hidden) {
+      menuPanel.hidden = true;
+      $('[data-search-input]').focus();
+    }
   });
-});
-renderCart();
+  searchPanel.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = $('[data-search-input]').value.trim();
+    if (!q) return;
+    toast('Searching for "' + q + '"');
+    searchPanel.hidden = true;
+  });
+
+  /* ---------- toast ---------- */
+  var toastEl = $('[data-toast]');
+  var toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+  }
+
+  /* ---------- cart ---------- */
+  var cart = [];
+  var scrim = $('[data-scrim]');
+  var cartPanel = $('[data-cart-panel]');
+  var cartItems = $('[data-cart-items]');
+  var cartEmpty = $('[data-cart-empty]');
+  var cartCount = $('[data-cart-count]');
+  var cartTotal = $('[data-cart-total]');
+
+  function money(n) { return 'EGP ' + n.toLocaleString('en-US'); }
+
+  function renderCart() {
+    var count = cart.reduce(function (n, i) { return n + i.qty; }, 0);
+    var total = cart.reduce(function (n, i) { return n + i.price * i.qty; }, 0);
+    cartCount.textContent = String(count);
+    cartTotal.textContent = money(total);
+    cartEmpty.hidden = cart.length > 0;
+    cartItems.innerHTML = cart.map(function (i) {
+      return '<li><span class="ci-name">' + i.name +
+        '<br><span class="ci-qty">QTY ' + i.qty + '</span></span>' +
+        '<span class="ci-price">' + money(i.price * i.qty) + '</span></li>';
+    }).join('');
+  }
+
+  function openCart() {
+    cartPanel.hidden = false;
+    scrim.hidden = false;
+  }
+  function closeCart() {
+    cartPanel.hidden = true;
+    scrim.hidden = true;
+  }
+
+  $('[data-cart-open]').addEventListener('click', openCart);
+  $('[data-cart-close]').addEventListener('click', closeCart);
+  scrim.addEventListener('click', closeCart);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeCart(); menuPanel.hidden = true; searchPanel.hidden = true; }
+  });
+
+  $$('[data-add]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var name = btn.getAttribute('data-name');
+      var price = parseInt(btn.getAttribute('data-price').replace(/,/g, ''), 10);
+      var line = cart.filter(function (i) { return i.name === name; })[0];
+      if (line) line.qty += 1;
+      else cart.push({ name: name, price: price, qty: 1 });
+      renderCart();
+      toast(name + ' added to cart');
+    });
+  });
+
+  /* ---------- subscribe ---------- */
+  var promoForm = $('[data-subscribe]');
+  var promoBtn = $('[data-subscribe-btn]');
+
+  function submitEmail() {
+    var input = $('input', promoForm);
+    var value = input.value.trim();
+    if (!value || value.indexOf('@') < 1) {
+      toast('Enter a valid email address');
+      input.focus();
+      return;
+    }
+    toast('Welcome to the royal community');
+    promoForm.reset();
+  }
+
+  promoForm.addEventListener('submit', function (e) { e.preventDefault(); submitEmail(); });
+  promoBtn.addEventListener('click', function (e) { e.preventDefault(); submitEmail(); });
+
+  renderCart();
+})();

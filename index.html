@@ -1,239 +1,380 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEBU — Wear The Legacy | Egyptian Pharaonic Hoodies</title>
-<meta name="description" content="NEBU — more than a hoodie, it's a heritage. Premium Egyptian pharaonic hoodies, inspired by ancient Egypt and shipped worldwide.">
-<meta property="og:title" content="NEBU — Wear The Legacy">
-<meta property="og:description" content="Premium Egyptian pharaonic hoodies. More than a hoodie, it's a heritage.">
-<meta property="og:image" content="hero.jpg">
+<meta name="description" content="NEBU — Egyptian pharaonic hoodies. More than a hoodie, it's a heritage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="site-head" id="home">
-  <div class="head-inner">
-    <div class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6 21 21"/></svg>
-      <input type="search" id="searchInput" placeholder="Search for greatness..." aria-label="Search products">
-    </div>
+<!-- ============ SVG SPRITE ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-scarab" viewBox="0 0 220 96">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="110" cy="13" r="8"/>
+      <path d="M110 21v9"/>
+      <path d="M110 30c-7 0-13 4-14 10"/>
+      <path d="M110 30c7 0 13 4 14 10"/>
+      <ellipse cx="110" cy="58" rx="12" ry="17"/>
+      <path d="M98 50h24M98 58h24M98 66h24"/>
+      <path d="M96 44C80 33 58 27 32 31c16 7 27 14 34 21"/>
+      <path d="M96 53C76 45 50 42 24 47c17 5 30 12 40 19"/>
+      <path d="M97 62C75 58 48 60 22 68c19 2 36 7 50 12"/>
+      <path d="M124 44c16-11 38-17 64-13-16 7-27 14-34 21"/>
+      <path d="M124 53c20-8 46-11 72-6-17 5-30 12-40 19"/>
+      <path d="M123 62c22-4 49-2 75 6-19 2-36 7-50 12"/>
+    </g>
+  </symbol>
 
-    <nav class="nav nav-left" aria-label="Main">
-      <a href="#home" class="is-active">HOME</a>
-      <a href="#shop">SHOP</a>
-      <a href="#about">ABOUT</a>
-    </nav>
+  <symbol id="i-ankh" viewBox="0 0 64 92">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 8c-9 0-16 7-16 16 0 10 8 17 16 23 8-6 16-13 16-23 0-9-7-16-16-16Z"/>
+      <path d="M32 47v37"/>
+      <path d="M12 58h40"/>
+      <path d="M12 58c-4 4-6 8-6 12M52 58c4 4 6 8 6 12"/>
+    </g>
+  </symbol>
 
-    <a class="logo" href="#home" aria-label="NEBU home">
-      <img src="logo.png" alt="NEBU — Wear the Legacy">
+  <symbol id="i-eye" viewBox="0 0 96 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 30c12-12 26-18 40-18s28 6 38 18c-10 12-24 18-38 18S22 42 10 30Z"/>
+      <circle cx="50" cy="30" r="8"/>
+      <path d="M22 12c10-6 24-8 36-4"/>
+      <path d="M44 46v10c0 4 3 6 7 6"/>
+      <path d="M30 44c-6 6-10 10-12 16"/>
+      <path d="M62 48c6 3 10 7 12 12"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-pyramid" viewBox="0 0 64 52">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 16 62 48H2Z"/>
+      <path d="M32 16v32M20 32h24M12 40h40"/>
+      <circle cx="32" cy="7" r="4.4"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-gem" viewBox="0 0 64 52">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6h28l16 16-30 24L2 22Z"/>
+      <path d="M2 22h60M18 6l6 16 8 24 8-24 6-16M24 22l8-16 8 16"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-truck" viewBox="0 0 64 46">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8h30v24H4z"/>
+      <path d="M34 16h12l10 10v6H34"/>
+      <circle cx="16" cy="36" r="5"/>
+      <circle cx="46" cy="36" r="5"/>
+      <path d="M2 16h12M2 23h8"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-lotus" viewBox="0 0 220 28">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 14h74M144 14h74"/>
+      <path d="M110 4c6 4 9 8 9 12s-3 8-9 12c-6-4-9-8-9-12s3-8 9-12Z"/>
+      <path d="M110 4v24"/>
+      <path d="M88 8c8 2 12 6 13 10-4 2-9 2-13-1M132 8c-8 2-12 6-13 10 4 2 9 2 13-1"/>
+      <path d="M78 14c2-4 4-6 8-7M142 14c-2-4-4-6-8-7"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/>
+    </g>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>
+    </g>
+  </symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+      d="M12 20S3 14.5 3 8.8C3 6 5.2 4 7.8 4 9.6 4 11 5 12 6.4 13 5 14.4 4 16.2 4 18.8 4 21 6 21 8.8 21 14.5 12 20 12 20Z"/>
+  </symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 4h2.2l2.4 11h10L20 7H6"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/>
+    </g>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 34 10">
+    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 5h31M26.5 1.2 31 5l-4.5 3.8"/>
+    </g>
+  </symbol>
+  <symbol id="i-mail" viewBox="0 0 24 18">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+      <rect x="1" y="1" width="22" height="16" rx="1"/><path d="M1 2l11 8 11-8"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="home">
+  <div class="hdr__bar">
+    <button class="hdr__burger" type="button" aria-label="Menu" data-menu-open>
+      <svg class="ico" width="22" height="22"><use href="#i-menu"/></svg>
+    </button>
+
+    <a class="brand" href="#home" aria-label="NEBU home">
+      <svg class="brand__scarab" viewBox="0 0 220 96" aria-hidden="true"><use href="#i-scarab"/></svg>
+      <span class="brand__word">NEBU</span>
+      <span class="brand__sub">WEAR THE LEGACY</span>
     </a>
 
-    <nav class="nav nav-right" aria-label="Secondary">
+    <nav class="nav" aria-label="Main">
+      <a href="#home">HOME</a>
+      <a href="#collections">SHOP</a>
+      <a href="#about">ABOUT</a>
       <a href="#collections">COLLECTIONS</a>
       <a href="#gallery">GALLERY</a>
-      <a href="#contact">CONTACT</a>
+      <a href="#footer">CONTACT</a>
     </nav>
 
-    <div class="head-icons">
-      <button class="ico" type="button" aria-label="Account">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 21c0-4 3.2-6.4 7.2-6.4S19.2 17 19.2 21"/></svg>
+    <div class="hdr__tools">
+      <button class="hdr__tool" type="button" aria-label="Search" data-search-open>
+        <svg class="ico" width="20" height="20"><use href="#i-search"/></svg>
       </button>
-      <button class="ico" type="button" aria-label="Wishlist">
-        <svg viewBox="0 0 24 24"><path d="M12 20.4S3.6 15.2 3.6 9.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.4 2.8c0 5.8-8.4 11-8.4 11Z"/></svg>
-      </button>
-      <button class="ico cart-btn" type="button" id="cartBtn" aria-label="Cart">
-        <svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.4h10.4L20 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
-        <span class="cart-count" id="cartCount">0</span>
+      <a class="hdr__tool" href="#footer" aria-label="Account">
+        <svg class="ico" width="20" height="20"><use href="#i-user"/></svg>
+      </a>
+      <a class="hdr__tool hdr__tool--heart" href="#collections" aria-label="Wishlist">
+        <svg class="ico" width="20" height="20"><use href="#i-heart"/></svg>
+      </a>
+      <button class="hdr__tool hdr__cart" type="button" aria-label="Cart" data-cart-open>
+        <svg class="ico" width="22" height="22"><use href="#i-cart"/></svg>
+        <span class="hdr__count" data-cart-count>0</span>
       </button>
     </div>
   </div>
+
+  <form class="hdr__search" role="search" data-search-panel hidden>
+    <svg class="ico" width="18" height="18"><use href="#i-search"/></svg>
+    <input type="search" name="q" placeholder="Search for greatness..." aria-label="Search products" data-search-input>
+  </form>
+
+  <nav class="drawer-nav" aria-label="Mobile" data-menu-panel hidden>
+    <a href="#home" data-menu-close>HOME</a>
+    <a href="#collections" data-menu-close>SHOP</a>
+    <a href="#about" data-menu-close>ABOUT</a>
+    <a href="#collections" data-menu-close>COLLECTIONS</a>
+    <a href="#gallery" data-menu-close>GALLERY</a>
+    <a href="#footer" data-menu-close>CONTACT</a>
+  </nav>
 </header>
 
 <main>
-  <section class="hero" id="hero">
-    <img class="hero-wm" src="wordmark_hero.png" alt="NEBU">
-    <p class="hero-tag">WEAR THE LEGACY</p>
-    <p class="hero-sub">MORE THAN A HOODIE ..<br>IT'S A HERITAGE</p>
-    <a class="hero-btn" href="#shop"><span>SHOP NOW</span>
-      <svg viewBox="0 0 34 10" aria-hidden="true"><path d="M0 5h31M27 1l4 4-4 4"/></svg>
-    </a>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <svg class="hero__rule" viewBox="0 0 220 28" aria-hidden="true"><use href="#i-lotus"/></svg>
+        <h1 class="hero__word">NEBU</h1>
+        <p class="hero__tag">WEAR THE LEGACY</p>
+        <p class="hero__sub">MORE THAN A HOODIE ..<br>IT'S A HERITAGE</p>
+        <a class="btn" href="#collections"><span>SHOP NOW</span>
+          <svg class="btn__arrow" width="34" height="10" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
 
-    <ul class="hero-feats">
-      <li>
-        <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 2 46 14 24 26 2 14Z"/><path d="M24 2v24M2 14h44M13 8l11 18M35 8 24 26"/><path d="M24 32l3 3-3 3-3-3Z"/></svg>
-        <span>PREMIUM<br>QUALITY</span>
+      <figure class="hero__photo">
+        <img src="hoodie-hero.jpg" width="1056" height="734" alt="NEBU pharaonic hoodie with a winged ankh print, worn against the pyramids" fetchpriority="high">
+        <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
+        <span class="corner corner--bl"></span><span class="corner corner--br"></span>
+      </figure>
+    </div>
+
+    <ul class="feats">
+      <li class="feat">
+        <svg class="feat__ico" viewBox="0 0 64 52" aria-hidden="true"><use href="#i-gem"/></svg>
+        <span class="feat__label">PREMIUM<br>QUALITY</span>
       </li>
-      <li>
-        <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 12 46 37H2Z"/><path d="M24 12v25M12 24h24M7 30h34"/><circle cx="24" cy="6" r="3.4"/><path d="M24 1v-1M15 4l-2-2M33 4l2-2"/></svg>
-        <span>EGYPTIAN<br>INSPIRED</span>
+      <li class="feat">
+        <svg class="feat__ico" viewBox="0 0 64 52" aria-hidden="true"><use href="#i-pyramid"/></svg>
+        <span class="feat__label">EGYPTIAN<br>INSPIRED</span>
       </li>
-      <li>
-        <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 12h22v15H4z"/><path d="M26 17h8l6 6v4h-14"/><circle cx="14" cy="31" r="4"/><circle cx="34" cy="31" r="4"/><path d="M2 7h14M2 2h10"/></svg>
-        <span>FAST<br>DELIVERY</span>
+      <li class="feat">
+        <svg class="feat__ico" viewBox="0 0 64 46" aria-hidden="true"><use href="#i-truck"/></svg>
+        <span class="feat__label">FAST<br>DELIVERY</span>
       </li>
     </ul>
   </section>
 
+  <!-- ============ COLLECTIONS ============ -->
   <section class="collections" id="collections">
-    <h2 class="coll-title"><span>OUR COLLECTIONS</span></h2>
-
-    <div class="coll-grid" id="shop">
-      <article class="card" data-name="pharaoh hoodie">
-        <a class="card-media" href="#shop"><img src="p1.jpg" alt="Pharaoh Hoodie — black hoodie with a golden pharaoh print"></a>
-        <div class="card-bar">
-          <div class="card-meta">
-            <h3>PHARAOH HOODIE</h3>
-            <p>EGP 1,999</p>
-          </div>
-          <button class="card-cart" type="button" data-add="Pharaoh Hoodie" data-price="1999" aria-label="Add Pharaoh Hoodie to cart">
-            <svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.4h10.4L20 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
-          </button>
-        </div>
-      </article>
-
-      <article class="card" data-name="eye of horus hoodie">
-        <a class="card-media" href="#shop"><img src="p2.jpg" alt="Eye of Horus Hoodie — cream hoodie with a golden eye of Horus print"></a>
-        <div class="card-bar">
-          <div class="card-meta">
-            <h3>EYE OF HORUS HOODIE</h3>
-            <p>EGP 1,899</p>
-          </div>
-          <button class="card-cart" type="button" data-add="Eye of Horus Hoodie" data-price="1899" aria-label="Add Eye of Horus Hoodie to cart">
-            <svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.4h10.4L20 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
-          </button>
-        </div>
-      </article>
-
-      <article class="card" data-name="anubis hoodie">
-        <a class="card-media" href="#shop"><img src="p3.jpg" alt="Anubis Hoodie — black hoodie with a golden Anubis print"></a>
-        <div class="card-bar">
-          <div class="card-meta">
-            <h3>ANUBIS HOODIE</h3>
-            <p>EGP 2,099</p>
-          </div>
-          <button class="card-cart" type="button" data-add="Anubis Hoodie" data-price="2099" aria-label="Add Anubis Hoodie to cart">
-            <svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.4h10.4L20 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
-          </button>
-        </div>
-      </article>
-
-      <article class="card" data-name="the pyramids hoodie">
-        <a class="card-media" href="#shop"><img src="p4.jpg" alt="The Pyramids Hoodie — cream hoodie with golden pyramids and hieroglyphs"></a>
-        <div class="card-bar">
-          <div class="card-meta">
-            <h3>THE PYRAMIDS HOODIE</h3>
-            <p>EGP 1,899</p>
-          </div>
-          <button class="card-cart" type="button" data-add="The Pyramids Hoodie" data-price="1899" aria-label="Add The Pyramids Hoodie to cart">
-            <svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.4h10.4L20 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
-          </button>
-        </div>
-      </article>
+    <div class="sec-head">
+      <svg class="sec-head__rule" viewBox="0 0 220 28" aria-hidden="true"><use href="#i-lotus"/></svg>
+      <h2 class="sec-head__title">OUR COLLECTIONS</h2>
+      <svg class="sec-head__rule" viewBox="0 0 220 28" aria-hidden="true"><use href="#i-lotus"/></svg>
     </div>
 
-    <aside class="promo">
-      <p class="promo-get">GET</p>
-      <p class="promo-off">10% OFF</p>
-      <p class="promo-join">JOIN OUR<br>ROYAL COMMUNITY</p>
-      <form class="promo-form" id="subForm">
-        <input type="email" placeholder="Your Email Address" aria-label="Your email address" required>
-        <button type="submit" aria-label="Subscribe">
-          <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M3 6.5 12 13l9-6.5"/></svg>
-        </button>
-      </form>
-      <button class="promo-btn" type="submit" form="subForm">SUBSCRIBE</button>
-      <img class="promo-scarab" src="scarab2.png" alt="">
-    </aside>
-  </section>
+    <div class="shop">
+      <div class="cards">
+        <article class="card">
+          <a class="card__media" href="#collections">
+            <img src="p1.jpg" width="774" height="657" alt="Pharaoh hoodie in black with a gold pharaoh print" loading="lazy">
+          </a>
+          <div class="card__bar">
+            <div class="card__meta">
+              <h3>PHARAOH HOODIE</h3>
+              <p>EGP 1,999</p>
+            </div>
+            <button class="card__add" type="button" aria-label="Add Pharaoh hoodie to cart"
+              data-add data-name="PHARAOH HOODIE" data-price="1,999">
+              <svg class="ico" width="18" height="18"><use href="#i-cart"/></svg>
+            </button>
+          </div>
+        </article>
 
-  <section class="trustbar">
-    <div class="trust-item">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24h26l-3-10-6 4-4-7-4 7-6-4Z"/></svg>
-      <span>PREMIUM QUALITY</span>
-    </div>
-    <div class="trust-sep"></div>
-    <div class="trust-item">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v26M16 9c3.5 0 6-2 6-4.5C22 2 19.5 1 16 4c-3.5-3-6-2-6 .5C10 7 12.5 9 16 9Zm0 9c3.5 0 6 2 6 4.5S19.5 26 16 23c-3.5 3-6 2-6-.5S12.5 18 16 18Z"/></svg>
-      <span>INSPIRED BY EGYPT</span>
-    </div>
-    <div class="trust-sep"></div>
-    <img class="trust-scarab" src="barscarab.png" alt="">
-    <div class="trust-sep"></div>
-    <div class="trust-item">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 4 8.6 9.4 1.3-6.8 6.5 1.7 9.3-8.3-4.5-8.3 4.5 1.7-9.3L3.6 12.9 13 11.6Z"/></svg>
-      <span>FASHION WITH HISTORY</span>
-    </div>
-    <div class="trust-sep"></div>
-    <div class="trust-item">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><path d="M3.5 16h25M16 3.5c4 4 4 21 0 25-4-4-4-21 0-25Z"/></svg>
-      <span>WORLDWIDE SHIPPING</span>
+        <article class="card">
+          <a class="card__media" href="#collections">
+            <img src="p2.jpg" width="774" height="657" alt="Eye of Horus hoodie in cream with a gold eye print" loading="lazy">
+          </a>
+          <div class="card__bar">
+            <div class="card__meta">
+              <h3>EYE OF HORUS HOODIE</h3>
+              <p>EGP 1,899</p>
+            </div>
+            <button class="card__add" type="button" aria-label="Add Eye of Horus hoodie to cart"
+              data-add data-name="EYE OF HORUS HOODIE" data-price="1,899">
+              <svg class="ico" width="18" height="18"><use href="#i-cart"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card__media" href="#collections">
+            <img src="p3.jpg" width="774" height="657" alt="Anubis hoodie in black with a gold Anubis print" loading="lazy">
+          </a>
+          <div class="card__bar">
+            <div class="card__meta">
+              <h3>ANUBIS HOODIE</h3>
+              <p>EGP 2,099</p>
+            </div>
+            <button class="card__add" type="button" aria-label="Add Anubis hoodie to cart"
+              data-add data-name="ANUBIS HOODIE" data-price="2,099">
+              <svg class="ico" width="18" height="18"><use href="#i-cart"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card__media" href="#collections">
+            <img src="p4.jpg" width="774" height="657" alt="The Pyramids hoodie in cream with a gold pyramid print" loading="lazy">
+          </a>
+          <div class="card__bar">
+            <div class="card__meta">
+              <h3>THE PYRAMIDS HOODIE</h3>
+              <p>EGP 1,899</p>
+            </div>
+            <button class="card__add" type="button" aria-label="Add The Pyramids hoodie to cart"
+              data-add data-name="THE PYRAMIDS HOODIE" data-price="1,899">
+              <svg class="ico" width="18" height="18"><use href="#i-cart"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <aside class="promo">
+        <p class="promo__get">GET</p>
+        <p class="promo__off">10% OFF</p>
+        <p class="promo__join">JOIN OUR<br>ROYAL COMMUNITY</p>
+        <form class="promo__form" data-subscribe>
+          <input type="email" name="email" placeholder="Your Email Address" aria-label="Your email address" required>
+          <button type="submit" aria-label="Submit email">
+            <svg class="ico" width="18" height="14"><use href="#i-mail"/></svg>
+          </button>
+        </form>
+        <button class="promo__btn" type="submit" form="promo-form" data-subscribe-btn>SUBSCRIBE</button>
+        <svg class="promo__ankh" viewBox="0 0 64 92" aria-hidden="true"><use href="#i-ankh"/></svg>
+      </aside>
     </div>
   </section>
 
+  <!-- ============ TRUST BAR ============ -->
+  <section class="trust" aria-label="Why NEBU">
+    <ul class="trust__list">
+      <li><svg class="trust__ico" viewBox="0 0 64 52"><use href="#i-gem"/></svg><span>PREMIUM QUALITY</span></li>
+      <li><svg class="trust__ico" viewBox="0 0 64 52"><use href="#i-pyramid"/></svg><span>INSPIRED BY EGYPT</span></li>
+      <li><svg class="trust__ico" viewBox="0 0 96 64"><use href="#i-eye"/></svg><span>FASHION WITH HISTORY</span></li>
+      <li><svg class="trust__ico" viewBox="0 0 64 46"><use href="#i-truck"/></svg><span>WORLDWIDE SHIPPING</span></li>
+    </ul>
+    <svg class="trust__scarab" viewBox="0 0 220 96" aria-hidden="true"><use href="#i-scarab"/></svg>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
   <section class="about" id="about">
-    <img class="about-eye" src="eye.png" alt="">
-    <h2>STEP INTO AN ANCIENT LEGACY</h2>
-    <p>NEBU is a tribute to the golden age of Egypt. Every hoodie is cut from heavy-weight cotton,
+    <svg class="about__eye" viewBox="0 0 96 64" aria-hidden="true"><use href="#i-eye"/></svg>
+    <h2 class="about__title">STEP INTO AN ANCIENT LEGACY</h2>
+    <p class="about__text">
+      NEBU is a tribute to the golden age of Egypt. Every hoodie is cut from heavy-weight cotton,
       finished with hand-drawn pharaonic artwork and gold-thread detailing, so the story of the Nile
-      travels with you.</p>
+      travels with you.
+    </p>
+    <a class="btn btn--ghost" href="#collections"><span>EXPLORE THE COLLECTION</span>
+      <svg class="btn__arrow" width="34" height="10" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
   </section>
 
+  <!-- ============ GALLERY ============ -->
   <section class="gallery" id="gallery">
-    <h2>GALLERY</h2>
-    <div class="gal-grid">
-      <img src="p1.jpg" alt="Pharaoh hoodie detail">
-      <img src="p2.jpg" alt="Eye of Horus hoodie detail">
-      <img src="p3.jpg" alt="Anubis hoodie detail">
-      <img src="p4.jpg" alt="Pyramids hoodie detail">
+    <div class="sec-head">
+      <svg class="sec-head__rule" viewBox="0 0 220 28" aria-hidden="true"><use href="#i-lotus"/></svg>
+      <h2 class="sec-head__title">THE COLLECTION IN DETAIL</h2>
+      <svg class="sec-head__rule" viewBox="0 0 220 28" aria-hidden="true"><use href="#i-lotus"/></svg>
+    </div>
+    <div class="gallery__grid">
+      <img src="p1.jpg" width="774" height="657" alt="Pharaoh hoodie detail" loading="lazy">
+      <img src="p3.jpg" width="774" height="657" alt="Anubis hoodie detail" loading="lazy">
+      <img src="p4.jpg" width="774" height="657" alt="Pyramids hoodie detail" loading="lazy">
+      <img src="p2.jpg" width="774" height="657" alt="Eye of Horus hoodie detail" loading="lazy">
     </div>
   </section>
-
-  <footer class="site-foot" id="contact">
-    <div class="foot-brand">
-      <img src="logo.png" alt="NEBU">
-      <p>Wear the legacy.</p>
-    </div>
-    <div class="foot-cols">
-      <div>
-        <h4>SHOP</h4>
-        <a href="#shop">All hoodies</a>
-        <a href="#collections">Collections</a>
-      </div>
-      <div>
-        <h4>HELP</h4>
-        <a href="#contact">Shipping</a>
-        <a href="#contact">Returns</a>
-        <a href="#contact">Sizing</a>
-      </div>
-      <div>
-        <h4>CONTACT</h4>
-        <a href="mailto:hello@nebu.eg">hello@nebu.eg</a>
-        <a href="#contact">Cairo, Egypt</a>
-      </div>
-    </div>
-    <p class="copy">© 2026 NEBU. All rights reserved.</p>
-  </footer>
 </main>
 
-<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
-  <div class="cart-head">
-    <h3>YOUR CART</h3>
-    <button type="button" id="cartClose" aria-label="Close cart">×</button>
+<!-- ============ FOOTER ============ -->
+<footer class="foot" id="footer">
+  <svg class="foot__scarab" viewBox="0 0 220 96" aria-hidden="true"><use href="#i-scarab"/></svg>
+  <p class="foot__word">NEBU</p>
+  <p class="foot__sub">WEAR THE LEGACY</p>
+  <nav class="foot__nav" aria-label="Footer">
+    <a href="#collections">SHOP</a><a href="#about">ABOUT</a><a href="#gallery">GALLERY</a><a href="#footer">CONTACT</a>
+  </nav>
+  <p class="foot__copy">© 2026 NEBU — Cairo, Egypt. All rights reserved.</p>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="scrim" data-scrim hidden></div>
+<aside class="cart" aria-label="Cart" data-cart-panel hidden>
+  <header class="cart__head">
+    <h2>YOUR CART</h2>
+    <button class="cart__close" type="button" aria-label="Close cart" data-cart-close>
+      <svg class="ico" width="20" height="20"><use href="#i-close"/></svg>
+    </button>
+  </header>
+  <ul class="cart__items" data-cart-items></ul>
+  <p class="cart__empty" data-cart-empty>Your cart is empty.</p>
+  <div class="cart__foot">
+    <span>SUBTOTAL</span><strong data-cart-total>EGP 0</strong>
   </div>
-  <div class="cart-body" id="cartBody">
-    <p class="cart-empty">Your cart is empty.</p>
-  </div>
-  <div class="cart-foot">
-    <p class="cart-total">TOTAL <span id="cartTotal">EGP 0</span></p>
-    <button type="button" class="promo-btn" id="checkoutBtn">CHECKOUT</button>
-  </div>
+  <button class="btn btn--wide" type="button">CHECKOUT</button>
 </aside>
-<div class="overlay" id="overlay"></div>
-<div class="toast" id="toast"></div>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 
 <script src="app.js"></script>
 </body>
