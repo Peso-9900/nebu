@@ -28,7 +28,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-l
 .site-head{
   position:relative;
   height:96px;
-  background:#070403 url(topbar.jpg) center/100% 100% no-repeat;
+  background:#070403 url(img/topbar.jpg) center/100% 100% no-repeat;
 }
 .head-inner{
   position:relative;
@@ -84,7 +84,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-l
 .hero{
   position:relative;
   aspect-ratio:1600/404;
-  background:#0a0603 url(hero.jpg) center/100% 100% no-repeat;
+  background:#0a0603 url(img/hero.jpg) center/100% 100% no-repeat;
   max-width:1600px;margin:0 auto;
 }
 .hero-wm{
@@ -118,21 +118,21 @@ svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-l
 .hero-btn:hover{background:linear-gradient(180deg,rgba(72,48,20,.85),rgba(32,19,8,.9));color:#ffe0a6}
 
 .hero-feats{
-  position:absolute;right:0.6%;top:20.7%;margin:0;padding:0;list-style:none;
-  display:flex;flex-direction:column;gap:4.06vw;
-  width:11.4%;
+  position:absolute;right:4.6%;top:20.2%;margin:0;padding:0;list-style:none;
+  display:flex;flex-direction:column;gap:2.75vw;
+  width:7.9%;
 }
-.hero-feats li{display:flex;align-items:center;gap:.8vw;color:#d9a95c}
-.hero-feats svg{width:2.5vw;max-width:41px;height:auto;flex:none;stroke-width:1.1}
+.hero-feats li{display:flex;align-items:center;gap:1.5vw;color:#d9a95c;min-width:0}
+.hero-feats svg{width:2.5vw;max-width:40px;height:auto;flex:none;stroke-width:2.1}
 .hero-feats span{
-  font-size:clamp(8px,.68vw,11px);letter-spacing:.1em;line-height:1.5;font-weight:500;color:#dfb271;
+  font-size:clamp(9px,.78vw,12.5px);letter-spacing:.08em;line-height:1.35;font-weight:600;color:#e7c07f;min-width:0;
 }
 
 /* ================= COLLECTIONS ================= */
 .collections{
   position:relative;
   aspect-ratio:1600/345;
-  background:#0b0603 url(band.jpg) center/100% 100% no-repeat;
+  background:#0b0603 url(img/band.jpg) center/100% 100% no-repeat;
   max-width:1600px;margin:0 auto;
 }
 .coll-title{
@@ -227,7 +227,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-l
 .trustbar{
   max-width:1600px;margin:0 auto;height:clamp(38px,3.45vw,55px);
   display:flex;align-items:center;justify-content:center;gap:2.35vw;
-  background:#0a0503 url(trust.jpg) center/100% 100% no-repeat;
+  background:#0a0503 url(img/trust.jpg) center/100% 100% no-repeat;
   padding:0 3vw;
 }
 .trust-item{display:flex;align-items:center;gap:.7vw;color:#d0a86b}
