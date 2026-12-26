@@ -604,3 +604,50 @@ h1,h2,h3,p{margin:0}
 .pdp__label > span + span{margin-right:auto;margin-left:10px}
 .hero .feat span{text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .hero .feat__ico{filter:drop-shadow(0 1px 4px rgba(0,0,0,.8))}
+
+/* ---------- v8: filters, faq, size guide, whatsapp, a11y ---------- */
+.filters{border:1px solid var(--hair-2);padding:18px 18px 14px;margin-bottom:26px;display:grid;gap:12px;background:#0b0704}
+.filters__row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.filters__row--top{justify-content:space-between;border-bottom:1px solid var(--hair-2);padding-bottom:14px}
+.filters__search{display:flex;align-items:center;gap:10px;flex:1 1 260px;border-bottom:1px solid #2a2118;padding:6px 2px}
+.filters__search svg{color:#8c7a5c;flex:none}
+.filters__search input{flex:1;background:none;border:0;color:var(--cream);font:inherit;font-size:12px;letter-spacing:.08em;padding:6px 0}
+.filters__search input::placeholder{color:#6f6250}
+.filters__foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:4px}
+.filters__clear,.linkbtn{background:none;border:0;color:var(--gold-lt);font:inherit;font-size:9.5px;letter-spacing:.22em;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.chips__lbl{font-size:8.6px;letter-spacing:.24em;color:#7c6c54;margin-right:4px}
+.chip--sm{padding:6px 11px;font-size:8.6px;letter-spacing:.18em}
+.sorter--price{margin-left:auto}
+.count--empty{color:#c9bda8;font-size:10.5px;letter-spacing:.12em;text-align:center;padding:26px 0}
+.count--empty .linkbtn{font-size:10.5px}
+
+/* faq */
+.acc--faq details{border-bottom:1px solid var(--hair-2);padding:0}
+.acc--faq summary{padding:18px 0;font-size:11px;letter-spacing:.18em;color:var(--cream)}
+.acc--faq details p{padding:0 0 18px;max-width:72ch}
+.acc--faq summary::after{content:"+";float:right;color:var(--gold)}
+.acc--faq details[open] summary::after{content:"–"}
+.faq__cta{margin-top:40px;border:1px solid var(--hair-2);padding:28px 24px;text-align:center}
+.faq__cta h2{font-family:var(--display);font-size:20px;letter-spacing:.14em;color:var(--gold-lt);margin:0 0 10px}
+.faq__cta p{max-width:56ch;margin:0 auto 20px;color:#b8a98f}
+.faq__btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* size guide */
+.prose--sizes .measure{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:22px 0 34px}
+.prose--sizes .measure>div{border:1px solid var(--hair-2);padding:18px}
+.prose--sizes .measure b{display:block;font-family:var(--display);color:var(--gold);font-size:13px;letter-spacing:.16em;margin-bottom:8px}
+.prose--sizes .measure h3{font-size:10px;letter-spacing:.2em;margin:0 0 8px;color:var(--cream)}
+.prose--sizes .measure p{font-size:11.5px;margin:0;color:#a8987c}
+@media(max-width:820px){.prose--sizes .measure{grid-template-columns:1fr}}
+
+/* order -> whatsapp */
+.order__wa{margin:26px 0 6px;border:1px solid rgba(200,162,74,.4);padding:20px;text-align:center;background:rgba(200,162,74,.05)}
+.order__wahint{font-size:11px;color:#b8a98f;margin:0 0 14px;max-width:52ch;margin-left:auto;margin-right:auto}
+.btn--gold{background:linear-gradient(180deg,#e8cd8a,#c8a24a);color:#1a1206;border-color:transparent}
+.btn--gold:hover{background:linear-gradient(180deg,#f3dda4,#d3ad55);color:#1a1206}
+
+/* focus + a11y */
+:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
+.chip:focus-visible,.iconbtn:focus-visible,.card__fav:focus-visible{outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#1a1206;padding:10px 16px;z-index:99;font-size:11px;letter-spacing:.16em}
+.skip:focus{left:8px;top:8px}

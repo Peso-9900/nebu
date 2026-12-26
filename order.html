@@ -12,20 +12,26 @@
 <meta property="og:description" content="Your NEBU order is confirmed. We message you on WhatsApp before anything ships.">
 <meta property="og:url" content="https://peso-9900.github.io/nebu/order.html">
 <meta property="og:image" content="https://peso-9900.github.io/nebu/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Order confirmed — NEBU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Order confirmed — NEBU">
 <meta name="twitter:description" content="Your NEBU order is confirmed. We message you on WhatsApp before anything ships.">
 <meta name="twitter:image" content="https://peso-9900.github.io/nebu/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 
 <meta name="theme-color" content="#080502">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
+<a class="skip" href="#main">SKIP TO CONTENT</a>
 
 
 
@@ -166,7 +172,7 @@
   </nav>
 </header>
 
-<main><section class="order" data-order>
+<main id="main"><section class="order" data-order>
     <div class="emptybox" data-order-empty hidden>
       <h2>NO ORDER YET</h2>
       <p>We could not find a recent order in this browser.</p>
@@ -188,6 +194,11 @@
         <div class="summary__row summary__row--total"><span>TOTAL</span><strong data-o-total></strong></div>
       </div>
 
+      <div class="order__wa" data-wa-wrap hidden>
+        <p class="order__wahint">Send the order to us on WhatsApp so it is in writing. The message is written for you, nothing to type.</p>
+        <a class="btn btn--gold" data-wa-order href="#" target="_blank" rel="noopener"><span>SEND THE ORDER ON WHATSAPP</span><svg class="btn__arrow" width="30" height="9" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+
       <div class="order__actions">
         <a class="btn" href="shop.html"><span>KEEP SHOPPING</span><svg class="btn__arrow" width="30" height="9" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost" href="https://wa.me/201205201537" target="_blank" rel="noopener"><span>MESSAGE US</span></a>
@@ -206,7 +217,7 @@
       <a href="shop.html">All hoodies</a>
       <a href="shop.html?sort=new">New arrivals</a>
       <a href="shop.html?sort=price-asc">Shop by price</a>
-      <a href="shop.html#size">Size guide</a>
+      <a href="size-guide.html">Size guide</a>
     </div>
     <div class="foot__col">
       <h4 class="foot__h">Collections</h4>
@@ -220,6 +231,7 @@
       <a href="about.html">Our story</a>
       <a href="gallery.html">Lookbook</a>
       <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
       <a href="shipping.html">Shipping &amp; returns</a>
     </div>
     <div class="foot__col foot__col--contact">
@@ -242,7 +254,7 @@
   </div>
   <div class="foot__bar">
     <p>© 2026 NEBU — Cairo, Egypt. All rights reserved.</p>
-    <p class="foot__legal"><a href="privacy.html">Privacy</a><span>·</span><a href="terms.html">Terms</a><span>·</span><a href="shipping.html">Shipping</a></p>
+    <p class="foot__legal"><a href="privacy.html">Privacy</a><span>·</span><a href="terms.html">Terms</a><span>·</span><a href="shipping.html">Shipping</a><span>·</span><a href="faq.html">FAQ</a><span>·</span><a href="size-guide.html">Sizes</a></p>
   </div>
 </footer>
 
@@ -260,7 +272,7 @@
 </aside>
 
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
-<script src="products.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="products.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
