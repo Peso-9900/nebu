@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">SKIP TO CONTENT</a>
@@ -134,7 +134,8 @@
       </button>
       <form class="hdr__search" role="search" data-search-form>
         <svg class="hdr__searchico" width="15" height="15" aria-hidden="true"><use href="#i-search"/></svg>
-        <input type="search" name="q" placeholder="Search for greatness..." aria-label="Search" data-search-input>
+        <input type="search" name="q" placeholder="Search for greatness..." aria-label="Search" data-search-input autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug-list">
+        <div class="sug" id="sug-list" data-sug hidden role="listbox" aria-label="Search suggestions"></div>
       </form>
       <nav class="hdr__nav" aria-label="Primary left">
         <a href="index.html">HOME</a><a href="shop.html">SHOP</a><a href="about.html">ABOUT</a>
@@ -256,8 +257,27 @@
   <a class="cart__view" href="cart.html">VIEW CART</a>
 </aside>
 
+<div class="qv" data-qv-modal hidden>
+  <div class="qv__scrim" data-qv-close></div>
+  <div class="qv__panel" role="dialog" aria-modal="true" aria-labelledby="qv-name">
+    <button class="qv__x" type="button" data-qv-close aria-label="Close quick view"><svg width="16" height="16"><use href="#i-close"/></svg></button>
+    <div class="qv__media"><img data-qv-img src="p1.webp" alt="" width="660" height="917"></div>
+    <div class="qv__info">
+      <p class="qv__eyebrow" data-qv-cat></p>
+      <h2 id="qv-name" data-qv-name></h2>
+      <p class="qv__price" data-qv-price></p>
+      <p class="qv__desc" data-qv-desc></p>
+      <div class="pdp__label"><span>SIZE</span><a href="size-guide.html">Size guide</a></div>
+      <div class="sizes" data-qv-sizes></div>
+      <p class="sizes__err" data-qv-err hidden>Choose a size first.</p>
+      <button class="btn btn--wide" type="button" data-qv-add><span>ADD TO CART</span><svg class="btn__arrow" width="30" height="9" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <a class="qv__link" data-qv-link href="#">SEE FULL DETAILS</a>
+    </div>
+  </div>
+</div>
+
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
-<script src="products.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="products.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

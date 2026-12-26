@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">SKIP TO CONTENT</a>
@@ -136,7 +136,8 @@
       </button>
       <form class="hdr__search" role="search" data-search-form>
         <svg class="hdr__searchico" width="15" height="15" aria-hidden="true"><use href="#i-search"/></svg>
-        <input type="search" name="q" placeholder="Search for greatness..." aria-label="Search" data-search-input>
+        <input type="search" name="q" placeholder="Search for greatness..." aria-label="Search" data-search-input autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug-list">
+        <div class="sug" id="sug-list" data-sug hidden role="listbox" aria-label="Search suggestions"></div>
       </form>
       <nav class="hdr__nav" aria-label="Primary left">
         <a href="index.html">HOME</a><a href="shop.html">SHOP</a><a href="about.html">ABOUT</a>
@@ -227,6 +228,7 @@
     <div class="shop"><article class="card" data-item data-cat="pharaoh" data-colour="black" data-sizes="S M L XL XXL" data-name="PHARAOH HOODIE" data-price="1999" data-order="1" data-tags="black pharaoh bust gold chest front royal king onyx">
         <a class="card__media" href="pharaoh.html"><img src="p1.webp" width="660" height="917" alt="NEBU Pharaoh hoodie in black, gold pharaoh bust print on the chest, NEBU sleeve print" loading="eager" decoding="async"></a>
         <button class="card__fav" type="button" data-wish="p1" aria-pressed="false" aria-label="Save Pharaoh Hoodie to wishlist"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+        <button class="card__qv" type="button" data-qv="p1">QUICK VIEW</button>
         <div class="card__bar">
           <div class="card__meta"><h3><a href="pharaoh.html">PHARAOH HOODIE</a></h3><p>EGP 1,999</p></div>
           <button class="card__add" type="button" aria-label="Add Pharaoh Hoodie to cart" data-add="p1"><svg width="17" height="17"><use href="#i-cart"/></svg></button>
@@ -235,6 +237,7 @@
 <article class="card" data-item data-cat="horus" data-colour="burgundy" data-sizes="S M L XL XXL" data-name="EYE OF HORUS HOODIE" data-price="1899" data-order="3" data-tags="burgundy red eye of horus gold chest front protection falcon">
         <a class="card__media" href="eye-of-horus.html"><img src="p3.webp" width="660" height="917" alt="NEBU Eye of Horus hoodie in burgundy, gold eye of Horus print on the chest" loading="eager" decoding="async"></a>
         <button class="card__fav" type="button" data-wish="p3" aria-pressed="false" aria-label="Save Eye Of Horus Hoodie to wishlist"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+        <button class="card__qv" type="button" data-qv="p3">QUICK VIEW</button>
         <div class="card__bar">
           <div class="card__meta"><h3><a href="eye-of-horus.html">EYE OF HORUS HOODIE</a></h3><p>EGP 1,899</p></div>
           <button class="card__add" type="button" aria-label="Add Eye Of Horus Hoodie to cart" data-add="p3"><svg width="17" height="17"><use href="#i-cart"/></svg></button>
@@ -243,6 +246,7 @@
 <article class="card" data-item data-cat="pharaoh" data-colour="black" data-sizes="S M L XL XXL" data-name="NEFERTITI HOODIE" data-price="2099" data-order="4" data-tags="black nefertiti back print queen royal large gold crown">
         <a class="card__media" href="nefertiti.html"><img src="p2.webp" width="660" height="917" alt="NEBU Nefertiti hoodie in black, large gold Nefertiti print on the back" loading="eager" decoding="async"></a>
         <button class="card__fav" type="button" data-wish="p2" aria-pressed="false" aria-label="Save Nefertiti Hoodie to wishlist"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+        <button class="card__qv" type="button" data-qv="p2">QUICK VIEW</button>
         <div class="card__bar">
           <div class="card__meta"><h3><a href="nefertiti.html">NEFERTITI HOODIE</a></h3><p>EGP 2,099</p></div>
           <button class="card__add" type="button" aria-label="Add Nefertiti Hoodie to cart" data-add="p2"><svg width="17" height="17"><use href="#i-cart"/></svg></button>
@@ -251,6 +255,7 @@
 <article class="card" data-item data-cat="temple" data-colour="white" data-sizes="S M L XL XXL" data-name="TEMPLE OF EGYPT HOODIE" data-price="1999" data-order="5" data-tags="white temple karnak back print columns palm nile bone">
         <a class="card__media" href="temple-of-egypt.html"><img src="p6.webp" width="660" height="917" alt="NEBU Temple of Egypt hoodie in white, large gold temple and palm print on the back" loading="eager" decoding="async"></a>
         <button class="card__fav" type="button" data-wish="p6" aria-pressed="false" aria-label="Save Temple Of Egypt Hoodie to wishlist"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+        <button class="card__qv" type="button" data-qv="p6">QUICK VIEW</button>
         <div class="card__bar">
           <div class="card__meta"><h3><a href="temple-of-egypt.html">TEMPLE OF EGYPT HOODIE</a></h3><p>EGP 1,999</p></div>
           <button class="card__add" type="button" aria-label="Add Temple Of Egypt Hoodie to cart" data-add="p6"><svg width="17" height="17"><use href="#i-cart"/></svg></button>
@@ -323,8 +328,27 @@
   <a class="cart__view" href="cart.html">VIEW CART</a>
 </aside>
 
+<div class="qv" data-qv-modal hidden>
+  <div class="qv__scrim" data-qv-close></div>
+  <div class="qv__panel" role="dialog" aria-modal="true" aria-labelledby="qv-name">
+    <button class="qv__x" type="button" data-qv-close aria-label="Close quick view"><svg width="16" height="16"><use href="#i-close"/></svg></button>
+    <div class="qv__media"><img data-qv-img src="p1.webp" alt="" width="660" height="917"></div>
+    <div class="qv__info">
+      <p class="qv__eyebrow" data-qv-cat></p>
+      <h2 id="qv-name" data-qv-name></h2>
+      <p class="qv__price" data-qv-price></p>
+      <p class="qv__desc" data-qv-desc></p>
+      <div class="pdp__label"><span>SIZE</span><a href="size-guide.html">Size guide</a></div>
+      <div class="sizes" data-qv-sizes></div>
+      <p class="sizes__err" data-qv-err hidden>Choose a size first.</p>
+      <button class="btn btn--wide" type="button" data-qv-add><span>ADD TO CART</span><svg class="btn__arrow" width="30" height="9" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <a class="qv__link" data-qv-link href="#">SEE FULL DETAILS</a>
+    </div>
+  </div>
+</div>
+
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
-<script src="products.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="products.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
