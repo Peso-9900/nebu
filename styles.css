@@ -367,3 +367,26 @@ svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-l
 @media (max-width:560px){
   .coll-grid{grid-template-columns:1fr}
 }
+
+/* ================= MOBILE REFINEMENT ================= */
+@media (max-width:1100px){
+  .hero{padding:28px 20px 0;background:#0a0603}
+  .hero:before{content:none}
+  .hero:after{content:"";display:block;margin:26px -20px 0;height:46vw;min-height:210px;max-height:300px;background:url(img/hero.jpg) center/cover no-repeat}
+  .hero-wm{width:56%;max-width:240px;margin:0 0 14px;filter:drop-shadow(0 3px 10px rgba(0,0,0,.85))}
+  .hero-tag{font-size:22px;line-height:1.2;margin:0 0 12px;color:#f0c076;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+  .hero-sub{font-size:11px;letter-spacing:.18em;line-height:1.7;margin:0 0 22px;color:#f2e3c8;text-shadow:0 2px 10px rgba(0,0,0,.95)}
+  .hero-btn{padding:14px 24px;font-size:11px;background:linear-gradient(180deg,rgba(24,14,6,.92),rgba(8,4,2,.95))}
+  .hero-feats{margin-top:30px;padding-top:16px;border-top:1px solid rgba(201,154,75,.25);gap:8px;justify-content:space-between;align-items:flex-start;width:100%}
+  .hero-feats li{flex-direction:column;align-items:center;gap:8px;text-align:center;width:32%}
+  .hero-feats svg{width:24px;max-width:24px}
+  .hero-feats span{font-size:8px;letter-spacing:.08em;line-height:1.4}
+  .promo{padding:20px 18px 14px}
+  .promo-form{width:100%;padding:12px 14px;margin:0 0 10px}
+  .promo-form input{width:100%;font-size:12px}
+  .promo-btn{width:100%;padding:13px 0;font-size:11px;margin:0}
+  .promo-get{font-size:11px}
+  .promo-off{font-size:30px;line-height:1.05}
+  .promo-join{font-size:9px;letter-spacing:.16em}
+  .promo-scarab{width:120px;margin:14px auto 0}
+}
