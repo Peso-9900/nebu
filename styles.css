@@ -599,3 +599,8 @@ h1,h2,h3,p{margin:0}
 .cart__view{display:block;text-align:center;margin-top:10px;font-size:9px;letter-spacing:.24em;color:#a8987c}
 .cart__view:hover{color:var(--gold-lt)}
 .cart__name em{font-style:normal;color:#a8987c;font-size:9.5px;letter-spacing:.1em}
+
+/* v7.1 polish */
+.pdp__label > span + span{margin-right:auto;margin-left:10px}
+.hero .feat span{text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.hero .feat__ico{filter:drop-shadow(0 1px 4px rgba(0,0,0,.8))}
