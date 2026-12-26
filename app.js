@@ -1,60 +1,42 @@
-/* NEBU — interactions: menu, search, cart, subscribe */
+/* NEBU interactions: menu, search, cart, subscribe */
 (function () {
   'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var $ = function (sel, root) { return (root || document).querySelector(sel); };
-  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var toastEl = $('[data-toast]'), toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg; toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+  }
 
-  /* ---------- mobile menu ---------- */
   var menuPanel = $('[data-menu-panel]');
-  var searchPanel = $('[data-search-panel]');
-
-  $('[data-menu-open]').addEventListener('click', function () {
+  var burger = $('[data-menu-open]');
+  if (burger) burger.addEventListener('click', function () {
     menuPanel.hidden = !menuPanel.hidden;
-    if (!menuPanel.hidden) searchPanel.hidden = true;
+    burger.setAttribute('aria-expanded', String(!menuPanel.hidden));
   });
   $$('[data-menu-close]').forEach(function (a) {
     a.addEventListener('click', function () { menuPanel.hidden = true; });
   });
 
-  /* ---------- search ---------- */
-  var searchToggle = $('[data-search-open]');
-  searchToggle.addEventListener('click', function () {
-    searchPanel.hidden = !searchPanel.hidden;
-    if (!searchPanel.hidden) {
-      menuPanel.hidden = true;
-      $('[data-search-input]').focus();
-    }
-  });
-  searchPanel.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var q = $('[data-search-input]').value.trim();
-    if (!q) return;
-    toast('Searching for "' + q + '"');
-    searchPanel.hidden = true;
-  });
-
-  /* ---------- toast ---------- */
-  var toastEl = $('[data-toast]');
-  var toastTimer;
-  function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+  var searchInput = $('[data-search-input]');
+  if (searchInput) {
+    var form = searchInput.closest('form');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = searchInput.value.trim();
+      if (q) { toast('Searching for "' + q + '"'); searchInput.blur(); }
+    });
   }
 
-  /* ---------- cart ---------- */
   var cart = [];
-  var scrim = $('[data-scrim]');
-  var cartPanel = $('[data-cart-panel]');
-  var cartItems = $('[data-cart-items]');
-  var cartEmpty = $('[data-cart-empty]');
-  var cartCount = $('[data-cart-count]');
-  var cartTotal = $('[data-cart-total]');
-
+  var scrim = $('[data-scrim]'), cartPanel = $('[data-cart-panel]');
+  var cartItems = $('[data-cart-items]'), cartEmpty = $('[data-cart-empty]');
+  var cartCount = $('[data-cart-count]'), cartTotal = $('[data-cart-total]');
   function money(n) { return 'EGP ' + n.toLocaleString('en-US'); }
-
   function renderCart() {
     var count = cart.reduce(function (n, i) { return n + i.qty; }, 0);
     var total = cart.reduce(function (n, i) { return n + i.price * i.qty; }, 0);
@@ -62,58 +44,38 @@
     cartTotal.textContent = money(total);
     cartEmpty.hidden = cart.length > 0;
     cartItems.innerHTML = cart.map(function (i) {
-      return '<li><span class="ci-name">' + i.name +
-        '<br><span class="ci-qty">QTY ' + i.qty + '</span></span>' +
-        '<span class="ci-price">' + money(i.price * i.qty) + '</span></li>';
+      return '<li><span>' + i.name + '<br><span style="color:#8d7f66">QTY ' + i.qty + '</span></span>' +
+             '<span style="color:#e8c07f">' + money(i.price * i.qty) + '</span></li>';
     }).join('');
   }
-
-  function openCart() {
-    cartPanel.hidden = false;
-    scrim.hidden = false;
-  }
-  function closeCart() {
-    cartPanel.hidden = true;
-    scrim.hidden = true;
-  }
-
+  function openCart() { cartPanel.hidden = false; scrim.hidden = false; }
+  function closeCart() { cartPanel.hidden = true; scrim.hidden = true; }
   $('[data-cart-open]').addEventListener('click', openCart);
   $('[data-cart-close]').addEventListener('click', closeCart);
   scrim.addEventListener('click', closeCart);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeCart(); menuPanel.hidden = true; searchPanel.hidden = true; }
+    if (e.key === 'Escape') { closeCart(); if (menuPanel) menuPanel.hidden = true; }
   });
-
   $$('[data-add]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var name = btn.getAttribute('data-name');
       var price = parseInt(btn.getAttribute('data-price').replace(/,/g, ''), 10);
       var line = cart.filter(function (i) { return i.name === name; })[0];
-      if (line) line.qty += 1;
-      else cart.push({ name: name, price: price, qty: 1 });
-      renderCart();
-      toast(name + ' added to cart');
+      if (line) line.qty += 1; else cart.push({ name: name, price: price, qty: 1 });
+      renderCart(); toast(name + ' added to cart');
     });
   });
 
-  /* ---------- subscribe ---------- */
   var promoForm = $('[data-subscribe]');
-  var promoBtn = $('[data-subscribe-btn]');
-
-  function submitEmail() {
-    var input = $('input', promoForm);
-    var value = input.value.trim();
-    if (!value || value.indexOf('@') < 1) {
-      toast('Enter a valid email address');
-      input.focus();
-      return;
-    }
+  var subNote = $('[data-sub-note]');
+  if (promoForm) promoForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = $('input', promoForm), v = input.value.trim();
+    if (!v || v.indexOf('@') < 1) { toast('Enter a valid email address'); input.focus(); return; }
+    if (subNote) { subNote.hidden = false; }
     toast('Welcome to the royal community');
     promoForm.reset();
-  }
-
-  promoForm.addEventListener('submit', function (e) { e.preventDefault(); submitEmail(); });
-  promoBtn.addEventListener('click', function (e) { e.preventDefault(); submitEmail(); });
+  });
 
   renderCart();
 })();
