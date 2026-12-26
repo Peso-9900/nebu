@@ -768,3 +768,56 @@ h1,h2,h3,p{margin:0}
 .buynow{display:block;width:100%;margin-top:10px;background:none;border:1px dashed rgba(201,154,75,.4);color:var(--gold-lt);font-size:9px;letter-spacing:.22em;padding:12px;cursor:pointer}
 .buynow:hover{border-color:var(--gold);background:rgba(201,154,75,.07)}
 .buynow em{font-style:normal;color:#8c7a5c;font-size:8px;letter-spacing:.14em}
+
+/* ================= Arabic (RTL) edition ================= */
+html[dir="rtl"]{--sans:"IBM Plex Sans Arabic","Montserrat",system-ui,sans-serif}
+html[dir="rtl"] body{font-family:var(--sans)}
+html[dir="rtl"] :where(h1,h2,h3,h4,p,span,a,li,button,input,label,select,summary,td,th,figcaption,strong,b,em,small,textarea){letter-spacing:normal}
+html[dir="rtl"] .hero__word{letter-spacing:.06em}
+html[dir="rtl"] .btn__arrow{transform:scaleX(-1)}
+html[dir="rtl"] .pdp__label>span+span{margin-right:0;margin-left:auto}
+html[dir="rtl"] .sorter--price{margin-left:0;margin-right:auto}
+html[dir="rtl"] .line__price{text-align:left}
+html[dir="rtl"] .size th,html[dir="rtl"] .size td{text-align:right}
+html[dir="rtl"] .order__table{text-align:right}
+html[dir="rtl"] .prose li{padding-left:0;padding-right:16px}
+html[dir="rtl"] .prose li::before{left:auto;right:0}
+html[dir="rtl"] .acc li{padding-left:0;padding-right:14px}
+html[dir="rtl"] .acc li::before{left:auto;right:0}
+html[dir="rtl"] .paynote{border-left:0;border-right:2px solid var(--gold)}
+html[dir="rtl"] .trust li:not(.trust__medal)+li:not(.trust__medal){border-left:0;border-right:1px solid var(--hair-2);padding-left:0;padding-right:clamp(14px,2.6vw,44px)}
+html[dir="rtl"] .promo__mail{margin-right:0;margin-left:11px}
+html[dir="rtl"] .chips__lbl{margin-right:0;margin-left:4px}
+html[dir="rtl"] .cart{border-left:0;border-right:1px solid var(--hair);box-shadow:20px 0 60px rgba(0,0,0,.6)}
+html[dir="rtl"] .hdr__count{right:auto;left:-2px}
+html[dir="rtl"] .card__fav{right:auto;left:10px}
+html[dir="rtl"] .card__qv{left:auto;right:10px}
+html[dir="rtl"] .pdp__tag{left:auto;right:12px}
+html[dir="rtl"] .pdp__zoomhint{right:auto;left:10px}
+html[dir="rtl"] .qv__x,html[dir="rtl"] .sizemodal__x{right:auto;left:12px}
+html[dir="rtl"] .hdr__nav a::after{left:auto;right:0}
+html[dir="rtl"] .hdr__nav a:hover::after{left:0;right:0}
+html[dir="rtl"] .foot__socialitem{margin:0}
+html[dir="rtl"] .reviews__stars b{margin-left:0;margin-right:8px}
+html[dir="rtl"] .pdp__price s{margin-left:0;margin-right:10px}
+html[dir="rtl"] .promo__scarab{transform:scaleX(-1)}
+html[dir="rtl"] .chero__art,html[dir="rtl"] .look__wide img{transform:none}
+/* language switch */
+.langsw{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 7px;border:1px solid var(--hair-2);
+  border-radius:2px;color:var(--gold-lt);font-size:10px;letter-spacing:.08em;text-decoration:none;transition:.18s}
+.langsw:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:640px){.langsw{height:26px;min-width:26px;font-size:9px}}
+html[dir="rtl"] .skip{left:auto;right:-9999px}
+html[dir="rtl"] .skip:focus{left:auto;right:8px}
+html[dir="rtl"] .hero__word{letter-spacing:0}
+
+/* RTL hero: mirror the desktop scrim and padding so the copy sits on the dark side */
+@media(min-width:1000px){
+  html[dir="rtl"] .hero{padding:0 clamp(40px,5vw,84px) 0 46px}
+  html[dir="rtl"] .hero__scrim{background:
+    linear-gradient(270deg,rgba(6,4,2,.9) 0%,rgba(6,4,2,.72) 18%,rgba(6,4,2,.3) 36%,rgba(6,4,2,0) 52%),
+    linear-gradient(90deg,rgba(6,4,2,.62) 0%,rgba(6,4,2,.18) 16%,rgba(6,4,2,0) 30%)}
+  html[dir="rtl"] .hero__word{font-size:clamp(50px,5.6vw,98px);letter-spacing:0}
+  html[dir="rtl"] .hero__tag{letter-spacing:.06em}
+  html[dir="rtl"] .hero__sub{letter-spacing:.06em;line-height:1.9}
+}
