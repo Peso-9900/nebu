@@ -518,8 +518,8 @@
     }
     function paintEst() {
       if (!govSel || !estOut) return;
-      var gov = govSel.value;
-      var fast = EXPRESS[gov] ? 1 : 0;
+      var gov = (govSel.options[govSel.selectedIndex] || {}).text || govSel.value;
+      var fast = EXPRESS[govSel.value] ? 1 : 0;
       var today = new Date();
       var d = addWorkDays(today, fast ? 1 : 3);
       var fmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'short', day: 'numeric', month: 'short' });
