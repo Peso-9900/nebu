@@ -23,14 +23,14 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Pharaoh Hoodie", "image": ["https://peso-9900.github.io/nebu/p1.webp", "https://peso-9900.github.io/nebu/p1-detail.webp"], "description": "The first piece of the drop. A pharaoh bust drawn from the royal portraits of the New Kingdom sits small and exact over the heart, and the name runs down the sleeve in gold capitals.", "brand": {"@type": "Brand", "name": "NEBU"}, "sku": "P1-NEBU", "color": "Onyx black", "offers": {"@type": "Offer", "url": "https://peso-9900.github.io/nebu/pharaoh.html", "priceCurrency": "EGP", "price": "1999", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Pharaoh Hoodie", "image": ["https://peso-9900.github.io/nebu/p1.webp", "https://peso-9900.github.io/nebu/p1-detail.webp"], "description": "The first piece of the drop. A pharaoh bust drawn from the royal portraits of the New Kingdom sits small and exact over the heart, and the name runs down the sleeve in gold capitals.", "brand": {"@type": "Brand", "name": "NEBU"}, "sku": "P1-NEBU", "color": "Onyx black", "offers": {"@type": "Offer", "url": "https://peso-9900.github.io/nebu/pharaoh.html", "priceCurrency": "EGP", "price": "1999", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}, "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.7", "reviewCount": "3", "bestRating": "5"}, "review": [{"@type": "Review", "author": {"@type": "Person", "name": "Youssef A."}, "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}, "reviewBody": "The print is smaller than I expected and that is exactly why it works. Heavy cotton, no shrink after two washes."}, {"@type": "Review", "author": {"@type": "Person", "name": "Nour H."}, "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}, "reviewBody": "Bought it for my brother and ended up ordering one for myself. The gold is matte, not shiny, so it looks like fabric not foil."}, {"@type": "Review", "author": {"@type": "Person", "name": "Karim S."}, "reviewRating": {"@type": "Rating", "ratingValue": "4", "bestRating": "5"}, "reviewBody": "Great weight and the sleeve print is sharp. Sleeves run a touch long on me at 175cm, but the M fits everywhere else."}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://peso-9900.github.io/nebu/"}, {"@type": "ListItem", "position": 2, "name": "Shop", "item": "https://peso-9900.github.io/nebu/shop.html"}, {"@type": "ListItem", "position": 3, "name": "Pharaoh Hoodie", "item": "https://peso-9900.github.io/nebu/pharaoh.html"}]}</script>
 
 <meta name="theme-color" content="#080502">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 <a class="skip" href="#main">SKIP TO CONTENT</a>
@@ -178,8 +178,9 @@
 <main id="main"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">HOME</a><span>/</span><a href="shop.html">SHOP</a><span>/</span><span>PHARAOH HOODIE</span></nav>
   <section class="pdp" data-pdp="p1">
     <div class="pdp__gallery">
-      <figure class="pdp__stage"><span class="pdp__tag">ONYX BLACK</span>
+      <figure class="pdp__stage" data-zoom><span class="pdp__tag">ONYX BLACK</span>
         <img data-pdp-stage src="p1.webp" width="660" height="917" alt="NEBU Pharaoh hoodie in black, gold pharaoh bust print on the chest, NEBU sleeve print" fetchpriority="high" decoding="async">
+        <span class="pdp__zoomhint" aria-hidden="true">HOVER OR TAP TO ZOOM</span>
       </figure>
       <div class="pdp__thumbs">
         <button type="button" data-thumb aria-pressed="true" data-src="p1.webp" data-alt="NEBU Pharaoh hoodie in black, gold pharaoh bust print on the chest, NEBU sleeve print"><img src="p1.webp" width="140" height="194" alt="Full view"></button>
@@ -194,8 +195,9 @@
       <p class="pdp__desc">The first piece of the drop. A pharaoh bust drawn from the royal portraits of the New Kingdom sits small and exact over the heart, and the name runs down the sleeve in gold capitals.</p>
 
       <div class="pdp__label"><span>COLOUR</span><span style="color:#c9bda8">Onyx black</span></div>
-      <div class="pdp__label" id="sizes"><span>SIZE</span><a href="shop.html#size">Size guide</a></div>
-      <div class="sizes" data-sizes><button type="button" data-size="S" aria-pressed="false">S</button><button type="button" data-size="M" aria-pressed="false">M</button><button type="button" data-size="L" aria-pressed="false">L</button><button type="button" data-size="XL" aria-pressed="false">XL</button><button type="button" data-size="XXL" aria-pressed="false">XXL</button></div>
+      <div class="pdp__label" id="sizes"><span>SIZE</span><button class="pdp__sg" type="button" data-size-modal>SIZE GUIDE</button></div>
+      <div class="sizes" data-sizes><button type="button" data-size="S" data-stock="6" aria-pressed="false">S</button><button type="button" data-size="M" data-stock="2" aria-pressed="false">M</button><button type="button" data-size="L" data-stock="9" aria-pressed="false">L</button><button type="button" data-size="XL" data-stock="5" aria-pressed="false">XL</button><button type="button" data-size="XXL" data-stock="3" aria-pressed="false">XXL</button></div>
+      <p class="pdp__stock" data-stock-hint>Choose a size to see what is left.</p>
       <p class="sizes__err" data-size-err hidden>Choose a size first.</p>
 
       <div class="buyrow">
@@ -220,7 +222,45 @@
         <tbody><tr><td>S</td><td>104</td><td>66</td><td>58</td></tr><tr><td>M</td><td>110</td><td>68</td><td>60</td></tr><tr><td>L</td><td>116</td><td>70</td><td>62</td></tr><tr><td>XL</td><td>122</td><td>72</td><td>64</td></tr><tr><td>XXL</td><td>128</td><td>74</td><td>66</td></tr></tbody>
       </table></details>
       </div>
+
+      <div class="pdp__deliv">
+        <label for="gov-est">DELIVER TO</label>
+        <select id="gov-est" data-gov-est><option>Cairo</option><option>Giza</option><option>Alexandria</option><option>Qalyubia</option><option>Port Said</option><option>Suez</option><option>Dakahlia</option><option>Sharqia</option><option>Gharbia</option><option>Monufia</option><option>Beheira</option><option>Kafr El Sheikh</option><option>Damietta</option><option>Ismailia</option><option>Faiyum</option><option>Beni Suef</option><option>Minya</option><option>Asyut</option><option>Sohag</option><option>Qena</option><option>Luxor</option><option>Aswan</option><option>Red Sea</option><option>New Valley</option><option>Matrouh</option><option>North Sinai</option><option>South Sinai</option></select>
+        <p data-est>Pick a governorate for the delivery date.</p>
+      </div>
     </div>
+  </section>
+
+  <section class="shelf">
+    <div class="shelf__head"><h2>PAIRS WITH</h2><a href="shop.html">THE WHOLE DROP</a></div>
+    <div class="shop"><article class="card" data-item data-cat="pyramids" data-colour="white" data-sizes="S M L XL XXL" data-name="GIZA HOODIE" data-price="1899" data-order="2" data-tags="white giza pyramid chest front sand bone minimal">
+        <a class="card__media" href="giza.html"><img src="p5.webp" width="660" height="917" alt="NEBU Giza hoodie in white, gold pyramid print on the chest, NEBU sleeve print" loading="eager" decoding="async"></a>
+        <button class="card__fav" type="button" data-wish="p5" aria-pressed="false" aria-label="Save Giza Hoodie to wishlist"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+        <button class="card__qv" type="button" data-qv="p5">QUICK VIEW</button>
+        <div class="card__bar">
+          <div class="card__meta"><h3><a href="giza.html">GIZA HOODIE</a></h3><p>EGP 1,899</p></div>
+          <button class="card__add" type="button" aria-label="Add Giza Hoodie to cart" data-add="p5"><svg width="17" height="17"><use href="#i-cart"/></svg></button>
+        </div>
+      </article>
+<article class="card" data-item data-cat="horus" data-colour="burgundy" data-sizes="S M L XL XXL" data-name="EYE OF HORUS HOODIE" data-price="1899" data-order="3" data-tags="burgundy red eye of horus gold chest front protection falcon">
+        <a class="card__media" href="eye-of-horus.html"><img src="p3.webp" width="660" height="917" alt="NEBU Eye of Horus hoodie in burgundy, gold eye of Horus print on the chest" loading="eager" decoding="async"></a>
+        <button class="card__fav" type="button" data-wish="p3" aria-pressed="false" aria-label="Save Eye Of Horus Hoodie to wishlist"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+        <button class="card__qv" type="button" data-qv="p3">QUICK VIEW</button>
+        <div class="card__bar">
+          <div class="card__meta"><h3><a href="eye-of-horus.html">EYE OF HORUS HOODIE</a></h3><p>EGP 1,899</p></div>
+          <button class="card__add" type="button" aria-label="Add Eye Of Horus Hoodie to cart" data-add="p3"><svg width="17" height="17"><use href="#i-cart"/></svg></button>
+        </div>
+      </article></div>
+  </section>
+
+  <!-- SEEDED REVIEWS: replace with real customer reviews before launch -->
+  <section class="reviews" id="reviews">
+    <div class="reviews__head">
+      <div><p class="reviews__eyebrow">REVIEWS</p><h2>4.7 <span>out of 5</span></h2>
+        <p class="reviews__stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span> <b>3 reviews</b></p></div>
+      <p class="reviews__note">Fit, fabric and print, in the words of the people wearing it.</p>
+    </div>
+    <ul class="reviews__list"><li class="review"><div class="review__top"><b>Youssef A.</b><span class="review__stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></span></div><p>The print is smaller than I expected and that is exactly why it works. Heavy cotton, no shrink after two washes.</p></li><li class="review"><div class="review__top"><b>Nour H.</b><span class="review__stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></span></div><p>Bought it for my brother and ended up ordering one for myself. The gold is matte, not shiny, so it looks like fabric not foil.</p></li><li class="review"><div class="review__top"><b>Karim S.</b><span class="review__stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star star--off">★</span></span></div><p>Great weight and the sleeve print is sharp. Sleeves run a touch long on me at 175cm, but the M fits everywhere else.</p></li></ul>
   </section>
 
   <section class="related">
@@ -261,7 +301,30 @@
           <button class="card__add" type="button" aria-label="Add Temple Of Egypt Hoodie to cart" data-add="p6"><svg width="17" height="17"><use href="#i-cart"/></svg></button>
         </div>
       </article></div>
-  </section></main>
+  </section>
+
+  <div class="buybar" data-buybar>
+    <div class="buybar__meta"><b>PHARAOH HOODIE</b><span>EGP 1,999</span></div>
+    <button class="btn" type="button" data-buybar-add><span>ADD TO CART</span></button>
+  </div>
+
+  <div class="sizemodal" data-size-modal-box hidden>
+    <div class="sizemodal__scrim" data-size-close></div>
+    <div class="sizemodal__panel" role="dialog" aria-modal="true" aria-label="Size guide">
+      <button class="sizemodal__x" type="button" data-size-close aria-label="Close size guide"><svg width="16" height="16"><use href="#i-close"/></svg></button>
+      <h2>SIZE GUIDE</h2>
+      <p class="sizemodal__sub">Measure a hoodie you already wear, flat, and match it to the table.</p>
+      <div class="unit" role="group" aria-label="Units">
+        <button type="button" data-unit="cm" aria-pressed="true">CM</button>
+        <button type="button" data-unit="in" aria-pressed="false">INCHES</button>
+      </div>
+      <div data-size-table><table class="size">
+        <thead><tr><th>Size</th><th>Chest (cm)</th><th>Length (cm)</th><th>Sleeve (cm)</th></tr></thead>
+        <tbody><tr><td>S</td><td>104</td><td>66</td><td>58</td></tr><tr><td>M</td><td>110</td><td>68</td><td>60</td></tr><tr><td>L</td><td>116</td><td>70</td><td>62</td></tr><tr><td>XL</td><td>122</td><td>72</td><td>64</td></tr><tr><td>XXL</td><td>128</td><td>74</td><td>66</td></tr></tbody>
+      </table></div>
+      <p class="sizemodal__note">Between two sizes? Go up. The cut is relaxed with a dropped shoulder.</p>
+    </div>
+  </div></main>
 
 <footer class="foot" id="footer">
   <div class="foot__crest">
@@ -348,7 +411,7 @@
 </div>
 
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
-<script src="products.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="products.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
