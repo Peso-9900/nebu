@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://peso-9900.github.io/nebu/sitemap.xml

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your cart — NEBU</title>
+<meta name="description" content="Your NEBU cart: sizes, quantities, shipping and total before checkout.">
+<link rel="canonical" href="https://peso-9900.github.io/nebu/cart.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NEBU">
+<meta property="og:title" content="Your cart — NEBU">
+<meta property="og:description" content="Your NEBU cart: sizes, quantities, shipping and total before checkout.">
+<meta property="og:url" content="https://peso-9900.github.io/nebu/cart.html">
+<meta property="og:image" content="https://peso-9900.github.io/nebu/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your cart — NEBU">
+<meta name="twitter:description" content="Your NEBU cart: sizes, quantities, shipping and total before checkout.">
+<meta name="twitter:image" content="https://peso-9900.github.io/nebu/og.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta name="theme-color" content="#080502">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+
+<!-- ===== svg sprite ===== -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-ankh" viewBox="0 0 64 92">
+    <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 8c-9 0-16 7-16 16 0 10 8 17 16 23 8-6 16-13 16-23 0-9-7-16-16-16Z"/>
+      <path d="M32 47v37"/><path d="M12 58h40"/>
+      <path d="M12 58c-4 4-6 8-6 12M52 58c4 4 6 8 6 12"/>
+    </g>
+  </symbol>
+  <symbol id="i-eye" viewBox="0 0 96 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 30c12-12 26-18 40-18s28 6 38 18c-10 12-24 18-38 18S22 42 10 30Z"/>
+      <circle cx="50" cy="30" r="8"/>
+      <path d="M22 12c10-6 24-8 36-4"/>
+      <path d="M44 46v10c0 4 3 6 7 6"/>
+      <path d="M30 44c-6 6-10 10-12 16"/>
+      <path d="M62 48c6 3 10 7 12 12"/>
+    </g>
+  </symbol>
+  <symbol id="i-scarab" viewBox="0 0 220 96">
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="110" cy="13" r="8"/><path d="M110 21v9"/>
+      <path d="M110 30c-7 0-13 4-14 10"/><path d="M110 30c7 0 13 4 14 10"/>
+      <ellipse cx="110" cy="58" rx="12" ry="17"/>
+      <path d="M98 50h24M98 58h24M98 66h24"/>
+      <path d="M96 44C80 33 58 27 32 31c16 7 27 14 34 21"/>
+      <path d="M96 53C76 45 50 42 24 47c17 5 30 12 40 19"/>
+      <path d="M97 62C75 58 48 60 22 68c19 2 36 7 50 12"/>
+      <path d="M124 44c16-11 38-17 64-13-16 7-27 14-34 21"/>
+      <path d="M124 53c20-8 46-11 72-6-17 5-30 12-40 19"/>
+      <path d="M123 62c22-4 49-2 75 6-19 2-36 7-50 12"/>
+    </g>
+  </symbol>
+  <symbol id="i-pyramid" viewBox="0 0 64 52">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 16 62 48H2Z"/><path d="M32 16v32M20 32h24M12 40h40"/><circle cx="32" cy="7" r="4.4"/>
+    </g>
+  </symbol>
+  <symbol id="i-gem" viewBox="0 0 64 52">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6h28l16 16-30 24L2 22Z"/><path d="M2 22h60M18 6l6 16 8 24 8-24 6-16M24 22l8-16 8 16"/>
+    </g>
+  </symbol>
+  <symbol id="i-truck" viewBox="0 0 64 46">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8h30v24H4z"/><path d="M34 16h12l10 10v6H34"/>
+      <circle cx="16" cy="36" r="5"/><circle cx="46" cy="36" r="5"/><path d="M2 16h12M2 23h8"/>
+    </g>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></g>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></g>
+  </symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 20S3 14.5 3 8.8C3 6 5.2 4 7.8 4 9.6 4 11 5 12 6.4 13 5 14.4 4 16.2 4 18.8 4 21 6 21 8.8 21 14.5 12 20 12 20Z"/>
+  </symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.6 7.6h14.8l-1.5 9.2a2 2 0 0 1-2 1.7H8.1a2 2 0 0 1-2-1.7Z"/><path d="M9 7.6V6.2a3 3 0 0 1 6 0v1.4"/>
+    </g>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 34 10"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 5h31M26.5 1.2 31 5l-4.5 3.8"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 18"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1" y="1" width="22" height="16" rx="1"/><path d="M1 2l11 8 11-8"/></g></symbol>
+  <!-- winged ankh medallion -->
+  <symbol id="i-wingankh" viewBox="0 0 320 64">
+    <g fill="currentColor">
+      <path d="M160 7c-6 0-10 4-10 9 0 6 5 11 10 14 5-3 10-8 10-14 0-5-4-9-10-9Zm0 3c4 0 7 3 7 6 0 5-4 9-7 11-3-2-7-6-7-11 0-3 3-6 7-6Z"/>
+      <rect x="157.4" y="30" width="5.2" height="25"/>
+      <rect x="139" y="38.4" width="42" height="4.6"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+      <path d="M137 25C119 15 95 11 69 14"/><path d="M137 33c-21-8-47-9-73-3"/><path d="M138 41c-21-2-45 3-67 13"/>
+      <path d="M183 25c18-10 42-14 68-11"/><path d="M183 33c21-8 47-9 73-3"/><path d="M182 41c21-2 45 3 67 13"/>
+      <path d="M160 56l-5 7h10z"/>
+    </g>
+  </symbol>
+  <!-- winged wordmark -->
+  <!-- section rule -->
+  <symbol id="i-rule" viewBox="0 0 220 14">
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+      <path d="M2 7h78M140 7h78"/><path d="M110 1l6 6-6 6-6-6z"/>
+      <path d="M92 7c4-3 8-3 12 0M128 7c-4 3-8 3-12 0"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ===== header ===== -->
+<header class="hdr" id="home">
+  <div class="hdr__bar">
+    <div class="hdr__side hdr__side--l">
+      <button class="ico-btn hdr__burger" type="button" aria-label="Menu" data-menu-open>
+        <svg width="20" height="20"><use href="#i-menu"/></svg>
+      </button>
+      <form class="hdr__search" role="search" data-search-form>
+        <svg class="hdr__searchico" width="15" height="15" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" name="q" placeholder="Search for greatness..." aria-label="Search" data-search-input>
+      </form>
+      <nav class="hdr__nav" aria-label="Primary left">
+        <a href="index.html">HOME</a><a href="shop.html">SHOP</a><a href="about.html">ABOUT</a>
+      </nav>
+    </div>
+
+    <a class="brand" href="index.html" aria-label="NEBU home">
+      <img class="brand__mark" src="logo.png" width="300" height="103" alt="NEBU, wear the legacy">
+    </a>
+
+    <div class="hdr__side hdr__side--r">
+      <nav class="hdr__nav" aria-label="Primary right">
+        <a href="collections.html">COLLECTIONS</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a>
+      </nav>
+      <div class="hdr__tools">
+        <a class="ico-btn" href="contact.html" aria-label="Contact NEBU"><svg width="18" height="18"><use href="#i-user"/></svg></a>
+        <a class="ico-btn ico-btn--heart" href="wishlist.html" aria-label="Wishlist"><svg width="18" height="18"><use href="#i-heart"/></svg></a>
+        <button class="ico-btn hdr__cart" type="button" aria-label="Cart" data-cart-open>
+          <svg width="20" height="20"><use href="#i-cart"/></svg>
+          <span class="hdr__count" data-cart-count>0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="drawer-nav" aria-label="Mobile" data-menu-panel hidden>
+    <a href="index.html" data-menu-close>HOME</a>
+    <a href="shop.html" data-menu-close>SHOP</a>
+    <a href="about.html" data-menu-close>ABOUT</a>
+    <a href="collections.html" data-menu-close>COLLECTIONS</a>
+    <a href="gallery.html" data-menu-close>GALLERY</a>
+    <a href="contact.html" data-menu-close>CONTACT</a>
+    <a href="wishlist.html" data-menu-close>WISHLIST</a>
+    <a href="cart.html" data-menu-close>CART</a>
+  </nav>
+</header>
+
+<main><section class="phead">
+    <p class="phead__eyebrow">YOUR ORDER</p>
+    <h1 class="phead__title">YOUR CART</h1>
+    <p class="phead__sub">Check what is in the bag, set the sizes and quantities, then go to checkout.</p>
+    <svg class="phead__rule" viewBox="0 0 220 14" aria-hidden="true"><use href="#i-rule"/></svg>
+  </section>
+  <section class="cartpage">
+    <div>
+      <div class="emptybox" data-cart-page-empty hidden>
+        <h2>YOUR CART IS EMPTY</h2>
+        <p>Six hoodies are waiting in the first drop.</p>
+        <a class="btn" href="shop.html"><span>SHOP THE DROP</span><svg class="btn__arrow" width="30" height="9" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div data-cart-page-full>
+        <ul class="lines" data-cart-lines></ul>
+        <p style="margin-top:16px"><a href="shop.html" style="font-size:9.5px;letter-spacing:.22em;color:#a8987c">← CONTINUE SHOPPING</a></p>
+      </div>
+    </div>
+    <aside class="summary" data-cart-page-full>
+      <h2>SUMMARY</h2>
+      <div class="summary__row"><span data-sum-count>0 PIECES</span><span></span></div>
+      <div class="summary__row"><span>Subtotal</span><span data-sum-sub>EGP 0</span></div>
+      <div class="summary__row"><span>Shipping</span><span data-sum-ship>Free</span></div>
+      <div class="summary__row summary__row--total"><span>TOTAL</span><strong data-sum-total>EGP 0</strong></div>
+      <p class="summary__note" data-sum-hint></p>
+      <a class="btn" href="checkout.html"><span>CHECKOUT</span><svg class="btn__arrow" width="30" height="9" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="summary__note">Cash on delivery, card on delivery or InstaPay. No card details are taken on this site.</p>
+    </aside>
+  </section></main>
+
+<footer class="foot" id="footer">
+  <div class="foot__crest">
+    <svg class="foot__wing" viewBox="0 0 320 64" aria-hidden="true"><use href="#i-wingankh"/></svg>
+    <a class="foot__logo" href="index.html" aria-label="NEBU home"><img src="logo.png" width="300" height="103" alt="NEBU — wear the legacy"></a>
+  </div>
+  <div class="foot__cols">
+    <div class="foot__col">
+      <h4 class="foot__h">Shop</h4>
+      <a href="shop.html">All hoodies</a>
+      <a href="shop.html?sort=new">New arrivals</a>
+      <a href="shop.html?sort=price-asc">Shop by price</a>
+      <a href="shop.html#size">Size guide</a>
+    </div>
+    <div class="foot__col">
+      <h4 class="foot__h">Collections</h4>
+      <a href="collections.html#pharaoh">Pharaoh</a>
+      <a href="collections.html#horus">Eye of Horus</a>
+      <a href="collections.html#pyramids">Pyramids</a>
+      <a href="collections.html#temple">Temple</a>
+    </div>
+    <div class="foot__col">
+      <h4 class="foot__h">Atelier</h4>
+      <a href="about.html">Our story</a>
+      <a href="gallery.html">Lookbook</a>
+      <a href="contact.html">Contact</a>
+      <a href="shipping.html">Shipping &amp; returns</a>
+    </div>
+    <div class="foot__col foot__col--contact">
+      <h4 class="foot__h">Contact</h4>
+      <a href="https://wa.me/201205201537" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:hello@nebu.eg">hello@nebu.eg</a>
+      <p>Cairo, Egypt</p>
+      <div class="foot__social">
+        <span class="foot__socialitem" title="Instagram — handle to come" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+        <span class="foot__socialitem" title="TikTok — handle to come" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 5.5c.6 2 2.2 3.4 4.5 3.6"/></svg></span>
+        <span class="foot__socialitem" title="Facebook — handle to come" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 8.5H17M14.5 21V8.8c0-1.6.8-2.6 2.5-2.6"/><path d="M11.5 12.5h6"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="foot__strip">
+    <span>Free shipping across Egypt over EGP 2,500</span>
+    <span>Cash on delivery</span>
+    <span>Visa · Mastercard · InstaPay</span>
+    <span>14-day returns</span>
+  </div>
+  <div class="foot__bar">
+    <p>© 2026 NEBU — Cairo, Egypt. All rights reserved.</p>
+    <p class="foot__legal"><a href="privacy.html">Privacy</a><span>·</span><a href="terms.html">Terms</a><span>·</span><a href="shipping.html">Shipping</a></p>
+  </div>
+</footer>
+
+<div class="scrim" data-scrim hidden></div>
+<aside class="cart" aria-label="Cart" data-cart-panel hidden>
+  <header class="cart__head">
+    <h2>YOUR CART</h2>
+    <button class="cart__close" type="button" aria-label="Close cart" data-cart-close><svg width="18" height="18"><use href="#i-close"/></svg></button>
+  </header>
+  <ul class="cart__items" data-cart-items></ul>
+  <p class="cart__empty" data-cart-empty>Your cart is empty.</p>
+  <div class="cart__foot"><span>SUBTOTAL</span><strong data-cart-total>EGP 0</strong></div>
+  <a class="btn btn--wide" href="checkout.html"><span>CHECKOUT</span></a>
+  <a class="cart__view" href="cart.html">VIEW CART</a>
+</aside>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
