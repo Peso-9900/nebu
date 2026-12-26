@@ -751,3 +751,20 @@ h1,h2,h3,p{margin:0}
 .unit{display:flex;gap:8px;margin-bottom:14px}
 .unit button{border:1px solid var(--hair-2);background:none;color:#a8987c;font-size:8.6px;letter-spacing:.2em;padding:7px 12px;cursor:pointer}
 .unit button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-lt)}
+
+/* ---------- v11: free-shipping bar, coupon, buy now ---------- */
+.shipbar{padding:14px 18px 6px;border-bottom:1px solid var(--hair-2)}
+.shipbar__track{height:3px;background:rgba(201,154,75,.16);overflow:hidden}
+.shipbar__fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a5f22,#e8c07f);transition:width .3s}
+.shipbar__note{font-size:9px;letter-spacing:.12em;color:#a8987c;margin:8px 0 0}
+.coupon{display:flex;gap:8px;padding:12px 18px 4px}
+.coupon input{flex:1;min-width:0;background:#0b0704;border:1px solid var(--hair-2);color:var(--cream);font:inherit;font-size:9.6px;letter-spacing:.16em;padding:9px 10px}
+.coupon button{border:1px solid rgba(201,154,75,.55);background:none;color:var(--gold-lt);font-size:8.6px;letter-spacing:.18em;padding:9px 12px;cursor:pointer}
+.coupon button:hover{background:rgba(201,154,75,.1)}
+.coupon__note{padding:0 18px;margin:8px 0 0;font-size:9.4px;letter-spacing:.08em;color:#a8987c}
+.coupon__note--ok{color:#9fbf8f}
+.coupon__note--bad{color:#d08a72}
+.cart__foot--disc{color:var(--gold-lt)}
+.buynow{display:block;width:100%;margin-top:10px;background:none;border:1px dashed rgba(201,154,75,.4);color:var(--gold-lt);font-size:9px;letter-spacing:.22em;padding:12px;cursor:pointer}
+.buynow:hover{border-color:var(--gold);background:rgba(201,154,75,.07)}
+.buynow em{font-style:normal;color:#8c7a5c;font-size:8px;letter-spacing:.14em}

@@ -7,6 +7,25 @@
   var CART_KEY = 'nebu.cart.v2', WISH_KEY = 'nebu.wish.v1', ORDER_KEY = 'nebu.order.v1';
   var FREE_SHIP = 2500;
   var SHIP = { standard: 60, express: 90, pickup: 0 };
+  var COUPON_KEY = 'nebu.coupon.v1';
+  var COUPONS = { NEBU10: { pct: 10, label: '10% off' }, FIRST100: { off: 100, label: 'EGP 100 off' } };
+  var coupon = read(COUPON_KEY, null);
+  function discountOn(sub) {
+    if (!coupon || !COUPONS[coupon]) return 0;
+    var c = COUPONS[coupon];
+    return c.pct ? Math.round(sub * c.pct / 100) : Math.min(c.off, sub);
+  }
+  function setCoupon(code) {
+    code = (code || '').trim().toUpperCase();
+    if (!code) { coupon = null; write(COUPON_KEY, null); return { ok: true, msg: 'Code removed.' }; }
+    if (!COUPONS[code]) { coupon = null; write(COUPON_KEY, null); return { ok: false, msg: 'That code is not valid.' }; }
+    coupon = code; write(COUPON_KEY, code);
+    return { ok: true, msg: COUPONS[code].label + ' applied.' };
+  }
+  function shipProgress() {
+    var sub = subtotal();
+    return { sub: sub, left: Math.max(0, FREE_SHIP - sub), pct: Math.min(100, Math.round(sub / FREE_SHIP * 100)) };
+  }
   var SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
   /* Business WhatsApp number: digits only, country code first. Change it here only. */
   var WA = '201205201537';
@@ -79,6 +98,29 @@
       '<div class="line__price">' + money(p.price * l.qty) + '</div></li>';
   }
 
+  function renderShipBar() {
+    var fill = $('[data-ship-fill]'), note = $('[data-ship-note]');
+    var sp = shipProgress();
+    if (fill) fill.style.width = sp.pct + '%';
+    if (note) {
+      note.innerHTML = sp.left === 0
+        ? 'Free shipping unlocked.'
+        : 'EGP ' + sp.left.toLocaleString('en-US') + ' away from free shipping.';
+    }
+  }
+  function renderDiscount() {
+    var sub = subtotal(), disc = discountOn(sub);
+    [['[data-cart-disc-row]', '[data-cart-disc]'], ['[data-sum-disc-row]', '[data-sum-disc]'],
+     ['[data-co-disc-row]', '[data-co-disc]']].forEach(function (pair) {
+      var row = $(pair[0]), val = $(pair[1]);
+      if (row) row.hidden = !disc;
+      if (val && disc) val.textContent = '\u2212 ' + money(disc);
+    });
+    $$('[data-coupon-code],[data-sum-disc-code],[data-co-disc-code]').forEach(function (el) {
+      el.textContent = coupon || '';
+    });
+  }
+
   function renderDrawer() {
     if (cartCount) cartCount.textContent = String(count());
     if (drawerTotal) drawerTotal.textContent = money(subtotal());
@@ -106,9 +148,10 @@
     var sub = subtotal();
     var ship = sub >= FREE_SHIP || sub === 0 ? 0 : SHIP.standard;
     var set = function (sel, val) { var el = $(sel); if (el) el.textContent = val; };
+    var disc = discountOn(sub);
     set('[data-sum-sub]', money(sub));
     set('[data-sum-ship]', ship === 0 ? 'Free' : money(ship));
-    set('[data-sum-total]', money(sub + ship));
+    set('[data-sum-total]', money(sub + ship - disc));
     set('[data-sum-count]', count() + (count() === 1 ? ' PIECE' : ' PIECES'));
     var hint = $('[data-sum-hint]');
     if (hint) {
@@ -504,6 +547,9 @@
         $$('[data-unit]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
         var table = $('[data-size-table]');
         if (!table) return;
+        $$('thead th', table).forEach(function (th) {
+          th.textContent = th.textContent.replace(/\((cm|in)\)/, unit === 'in' ? '(in)' : '(cm)');
+        });
         $$('tbody tr', table).forEach(function (tr) {
           $$('td', tr).forEach(function (td, i) {
             if (!i) return;
@@ -523,6 +569,18 @@
       }, { threshold: 0 });
       io.observe(buyRow);
     }
+    var buyNow = $('[data-buy-now]');
+    if (buyNow) buyNow.addEventListener('click', function () {
+      if (!size) {
+        var err2 = $('[data-size-err]');
+        if (err2) { err2.hidden = false; err2.textContent = 'Choose a size first.'; }
+        var sizes2 = $('[data-sizes]'); if (sizes2) sizes2.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      addToCart(pid, size, qty);
+      location.href = 'checkout.html';
+    });
+
     var barAdd = $('[data-buybar-add]');
     if (barAdd) barAdd.addEventListener('click', function () {
       var sizes = $('[data-sizes]');
@@ -580,10 +638,11 @@
       };
       var paint = function () {
         var fee = shipFee();
+        var disc = discountOn(sub);
         var set = function (sel, val) { var el = $(sel); if (el) el.textContent = val; };
         set('[data-co-sub]', money(sub));
         set('[data-co-ship]', fee === 0 ? 'Free' : money(fee));
-        set('[data-co-total]', money(sub + fee));
+        set('[data-co-total]', money(sub + fee - disc));
       };
       $$('input[name="delivery"]').forEach(function (r) { r.addEventListener('change', paint); });
       paint();
@@ -614,8 +673,10 @@
             return { name: p.name, size: l.size, qty: l.qty, price: p.price, img: p.img, slug: p.slug };
           }),
           subtotal: sub,
+          discount: discountOn(sub),
+          coupon: coupon || null,
           shipping: shipFee(),
-          total: sub + shipFee(),
+          total: sub + shipFee() - discountOn(sub),
           customer: { name: get('name'), phone: get('phone'), email: get('email'), gov: get('gov'), city: get('city'), address: get('address'), notes: get('notes') },
           delivery: deliveryEl ? deliveryEl.value : 'standard',
           payment: payEl ? payEl.value : 'cod'
@@ -643,6 +704,14 @@
       set2('[data-o-name]', o.customer.name.split(' ')[0]);
       set2('[data-o-phone]', o.customer.phone);
       set2('[data-o-sub]', money(o.subtotal));
+      var odRow = $('[data-o-disc-row]');
+      if (odRow) {
+        odRow.hidden = !o.discount;
+        if (o.discount) {
+          set2('[data-o-disc]', '− ' + money(o.discount));
+          set2('[data-o-disc-code]', o.coupon || '');
+        }
+      }
       set2('[data-o-ship]', o.shipping === 0 ? 'Free' : money(o.shipping));
       set2('[data-o-total]', money(o.total));
       var payNames = { cod: 'Cash on delivery', instapay: 'InstaPay transfer', card: 'Card on delivery' };
@@ -705,6 +774,20 @@
       '&body=' + encodeURIComponent(body);
     if (note) note.hidden = false;
     toast('Opening your mail app');
+  });
+
+  /* ---------------- coupon ---------------- */
+  $$('[data-coupon-form]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = $('[data-coupon-input]', form);
+      var res = setCoupon(input ? input.value : '');
+      var note = $('[data-coupon-note]');
+      if (note) { note.hidden = false; note.textContent = res.msg; }
+      toast(res.msg);
+      if (res.ok && input) input.value = '';
+      renderAll();
+    });
   });
 
   /* ---------------- recently viewed ---------------- */
@@ -822,7 +905,7 @@
   }
 
   /* ---------------- render ---------------- */
-  function renderAll() { renderDrawer(); renderCartPage(); }
+  function renderAll() { renderDrawer(); renderCartPage(); renderShipBar(); renderDiscount(); }
   renderAll();
   paintWish();
   renderWishPage();

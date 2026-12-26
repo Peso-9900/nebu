@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">SKIP TO CONTENT</a>
@@ -195,6 +195,7 @@
       <h2>SUMMARY</h2>
       <div class="summary__row"><span data-sum-count>0 PIECES</span><span></span></div>
       <div class="summary__row"><span>Subtotal</span><span data-sum-sub>EGP 0</span></div>
+      <div class="summary__row" data-sum-disc-row hidden><span>Discount <b data-sum-disc-code></b></span><span data-sum-disc>− EGP 0</span></div>
       <div class="summary__row"><span>Shipping</span><span data-sum-ship>Free</span></div>
       <div class="summary__row summary__row--total"><span>TOTAL</span><strong data-sum-total>EGP 0</strong></div>
       <p class="summary__note" data-sum-hint></p>
@@ -261,9 +262,19 @@
     <h2>YOUR CART</h2>
     <button class="cart__close" type="button" aria-label="Close cart" data-cart-close><svg width="18" height="18"><use href="#i-close"/></svg></button>
   </header>
+  <div class="shipbar" data-ship-bar>
+    <div class="shipbar__track"><span class="shipbar__fill" data-ship-fill></span></div>
+    <p class="shipbar__note" data-ship-note>Free shipping over EGP 2,500</p>
+  </div>
   <ul class="cart__items" data-cart-items></ul>
   <p class="cart__empty" data-cart-empty>Your cart is empty.</p>
+  <form class="coupon coupon--drawer" data-coupon-form>
+    <input type="text" name="code" placeholder="DISCOUNT CODE" aria-label="Discount code" data-coupon-input autocomplete="off">
+    <button type="submit">APPLY</button>
+  </form>
+  <p class="coupon__note" data-coupon-note hidden></p>
   <div class="cart__foot"><span>SUBTOTAL</span><strong data-cart-total>EGP 0</strong></div>
+  <div class="cart__foot cart__foot--disc" data-cart-disc-row hidden><span>DISCOUNT</span><strong data-cart-disc>− EGP 0</strong></div>
   <a class="btn btn--wide" href="checkout.html"><span>CHECKOUT</span></a>
   <a class="cart__view" href="cart.html">VIEW CART</a>
 </aside>
@@ -288,7 +299,7 @@
 </div>
 
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
-<script src="products.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="products.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
